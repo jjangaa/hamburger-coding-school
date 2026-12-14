@@ -2,7 +2,11 @@
 <!--
   Copyright (c) Zzang_AA / Copyright (c) ON-Edu. All rights reserved.
   Made with: Claude Code · zzangaa-classroom-slides v.6.0 · 2026-12-14
-  File: 말랑말랑 햄버거 학교_v.76_배포판_20261214.html
+  File: 말랑말랑 햄버거 학교_v.77_수료증·활동지_20261214.html
+  [v.77 업데이트 요약]
+  - 🖨️ 1등 모둠 수료증 A4 가로 인쇄(모둠 이름·날짜·강사 이름을 수료증에 얹음, 동점이면 모둠마다 한 장) — 시상식 1등 발표 뒤·점수판·인쇄 메뉴(P)
+  - 🖨️ 코드 탐정 A4 세로 활동지(도착 맞히기·오류 고치기 문제 4개, 모둠·이름 칸, 답 칸, 마지막 장 강사용 정답표) — 코드 탐정 화면·인쇄 메뉴(P), 새싹/도전 난이도·반복 블록 설정 반영
+  - 🔁 새싹 모드 반복 블록 켜기/끄기(코드 탐정 '도착 맞히기', 켜면 5~6칸 길에 ×2 묶음 1개 이상, 기억됨) — 도전은 늘 켜짐
   [v.76 업데이트 요약]
   - 배포판: PWA(웹 앱 설치) — manifest.webmanifest·서비스 워커(sw.js)로 앱 파일·그림·글꼴을 미리 저장해 인터넷이 끊겨도 열림
   - 제목·본문 글꼴(woff2)과 꽃가루 효과 스크립트를 assets 폴더 로컬 파일로(바깥 CDN 없이도 같은 모습)
@@ -36,7 +40,7 @@
 <meta name="application-name" content="햄버거 코딩 학교">
 <meta name="apple-mobile-web-app-title" content="햄버거 코딩 학교">
 <meta name="mobile-web-app-capable" content="yes">
-<title>말랑말랑 햄버거 학교 (v.76 배포판)</title>
+<title>말랑말랑 햄버거 학교 (v.77)</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%233B82F6'/%3E%3Cstop offset='1' stop-color='%231E3A8A'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Cpath d='M12 30c0-10 9-16 20-16s20 6 20 16z' fill='%23F59E0B'/%3E%3Ccircle cx='24' cy='22' r='1.6' fill='%23FFF7ED'/%3E%3Ccircle cx='32' cy='19' r='1.6' fill='%23FFF7ED'/%3E%3Ccircle cx='40' cy='22' r='1.6' fill='%23FFF7ED'/%3E%3Cpath d='M10 33c4 3 7-1 11 1s7-2 11 0 7-2 11 0 6 1 11-1v3H10z' fill='%2322C55E'/%3E%3Crect x='11' y='36' width='42' height='7' rx='3.5' fill='%237C2D12'/%3E%3Cpath d='M12 45h40c0 4-4 6-8 6H20c-4 0-8-2-8-6z' fill='%23F59E0B'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <link rel="manifest" href="manifest.webmanifest">
@@ -524,6 +528,13 @@ body.edit-mode .edit-bar { display: flex; }
 .cmd-rep > i { position: absolute; top: -2px; left: 6px; font-style: normal; font-size: clamp(9px, calc(100cqw / var(--per) * .14), 14px); color: #5B21B6; }
 .cmd-rep.running { outline: 4px solid #F59E0B; outline-offset: 2px; background: #FFFBEB; }
 .cmd-rep.done { opacity: .3; }
+.pz-loop-toggle { font-family: var(--font-body); font-size: var(--fs-ui); padding: .2em .6em; border-radius: 999px; border: 2px solid #C4B5FD; background: #FFFFFF; color: #5B21B6; white-space: nowrap; }
+.pz-loop-toggle.on { background: #7C3AED; border-color: #7C3AED; color: #FFFFFF; }
+.pz-loop-toggle:disabled { opacity: .75; cursor: default; }
+#view-puzzle[data-game="debug"] .pz-loop-toggle { display: none; }
+.pz-title-tools { display: flex; align-items: center; gap: 8px; }
+.pz-ws-btn { font-family: var(--font-body); font-size: var(--fs-ui); padding: .2em .6em; border-radius: 8px; border: 2px solid #C4B5FD; background: #FFFFFF; color: #5B21B6; white-space: nowrap; }
+.pz-ws-btn:hover, .pz-loop-toggle:not(:disabled):hover { filter: brightness(.96); }
 .pz-loop-tip { font-size: var(--fs-ui); color: #5B21B6; background: #F5F3FF; border: 1px solid #DDD6FE; border-radius: 8px; padding: .3em .6em; line-height: 1.4; word-break: keep-all; }
 .pz-chip.miss { background: #EFF6FF; color: var(--primary-strong); border-color: #BFDBFE; }
 .pk-sub { font-size: var(--fs-ui); color: var(--text-sub); text-align: center; margin-top: 2px; }
@@ -582,6 +593,8 @@ body.edit-mode .edit-bar { display: flex; }
 .award-cert { position: absolute; right: 2vw; bottom: 14vh; width: min(28vw, 50vh); border-radius: 12px; box-shadow: 0 10px 24px rgba(15,23,42,.2); opacity: 0; transition: opacity .6s; pointer-events: none; }
 .award-cert.show { opacity: 1; }
 .award-hint { font-size: var(--fs-ui); color: var(--text-sub); }
+.award-print { position: absolute; top: 14px; right: 110px; font-size: var(--fs-ui); padding: .4em .9em; border-radius: 8px; background: #C2410C; color: #FFFFFF; border: 2px solid #C2410C; display: none; }
+.award-stage.with-cert .award-print { display: block; }
 .award-close { position: absolute; top: 14px; right: 16px; font-size: var(--fs-ui); padding: .4em .9em; border-radius: 8px; background: #FFFFFF; border: 2px solid var(--border-subtle); }
 
 /* 세로 화면·좁은 화면 대비 */
@@ -610,6 +623,56 @@ body.edit-mode .edit-bar { display: flex; }
   .pp-item b em { font-style: normal; display: inline-block; width: 9mm; height: 9mm; line-height: 9mm; border-radius: 50%; background: #C2410C; color: #FFFFFF; text-align: center; margin-right: 2mm; }
   .pp-item img { flex: 1; min-height: 0; width: 100%; object-fit: contain; }
   .pp-foot { display: flex; justify-content: space-between; font-size: 12pt; color: #475569; }
+  /* 수료증 (A4 가로) */
+  .cert-page { padding: 10mm 10mm 8mm; gap: 4mm; justify-content: center; align-items: center; }
+  .cert-box { position: relative; width: 277mm; flex: none; }
+  .cert-box img { display: block; width: 100%; height: auto; }
+  .cert-name { position: absolute; left: 39.6%; width: 21.4%; top: 53.6%; height: 6.4%; display: flex; align-items: center; justify-content: center; background: #FBF7EE; border-radius: 1mm; font-family: var(--font-title); font-size: 19pt; color: #7C2D12; line-height: 1; text-align: center; white-space: nowrap; overflow: hidden; }
+  .cert-name.small { font-size: 14pt; }
+  .cert-date, .cert-teacher { position: absolute; top: 61.6%; height: 3.4%; width: 8.6%; display: flex; align-items: center; justify-content: center; background: #FBF7EE; font-family: var(--font-body); font-size: 7.5pt; color: #57351C; white-space: nowrap; }
+  .cert-date { left: 39.8%; } .cert-teacher { left: 52.2%; }
+  .cert-cap { width: 277mm; display: flex; justify-content: space-between; align-items: flex-end; gap: 6mm; }
+  .cert-cap p { font-family: var(--font-title); font-size: 17pt; color: #0F172A; line-height: 1.35; word-break: keep-all; }
+  .cert-cap p b { color: #C2410C; }
+  .cert-cap span { font-size: 10pt; color: #475569; white-space: nowrap; }
+  /* 코드 탐정 활동지 (A4 세로) */
+  body.print-portrait, html.print-portrait { width: 210mm; }
+  .ws-page { width: 210mm; height: 297mm; padding: 11mm 12mm 9mm; gap: 4mm; }
+  .ws-head { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 1mm solid #6D28D9; padding-bottom: 2mm; gap: 4mm; }
+  .ws-head h1 { font-family: var(--font-title); font-size: 19pt; color: #0F172A; line-height: 1.15; }
+  .ws-head h1 small { display: block; font-family: var(--font-body); font-size: 10pt; color: #5B21B6; }
+  .ws-who { display: flex; gap: 4mm; font-size: 11pt; color: #334155; white-space: nowrap; }
+  .ws-who span { border-bottom: 0.4mm solid #94A3B8; padding: 0 14mm 0.5mm 0; }
+  .ws-q { flex: 1; min-height: 0; border: 0.6mm solid #C4B5FD; border-radius: 4mm; padding: 4mm; display: flex; flex-direction: column; gap: 3mm; }
+  .ws-qt { font-family: var(--font-title); font-size: 14pt; color: #3B0764; line-height: 1.3; word-break: keep-all; }
+  .ws-qt em { font-style: normal; display: inline-block; width: 8mm; height: 8mm; line-height: 8mm; border-radius: 50%; background: #6D28D9; color: #FFFFFF; text-align: center; margin-right: 2mm; font-size: 12pt; }
+  .ws-body { flex: 1; min-height: 0; display: flex; gap: 6mm; align-items: flex-start; }
+  .ws-board { flex: none; width: 74mm; height: 74mm; display: grid; border: 0.6mm solid #94A3B8; border-radius: 2mm; overflow: hidden; }
+  .ws-cell { position: relative; border: 0.25mm solid #CBD5E1; background: #FFFFFF; display: flex; align-items: center; justify-content: center; }
+  .ws-cell.alt { background: #F8FAFC; }
+  .ws-cell.start { background: #DBEAFE; }
+  .ws-cell img { max-width: 82%; max-height: 82%; object-fit: contain; }
+  .ws-cell .tag { position: absolute; right: 0.6mm; bottom: 0.4mm; font-size: 10pt; font-weight: 700; color: #FFFFFF; background: #6D28D9; border-radius: 1mm; padding: 0 1.2mm; line-height: 1.3; }
+  .ws-cell .st { position: absolute; left: 0.6mm; top: 0.3mm; font-size: 7pt; font-weight: 700; color: #1D4ED8; }
+  .ws-right { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3mm; }
+  .ws-lbl { font-size: 10.5pt; color: #475569; }
+  .ws-code { display: flex; flex-wrap: wrap; gap: 1.6mm; align-items: stretch; }
+  .ws-arrow { position: relative; width: 10.5mm; height: 10.5mm; border: 0.5mm solid #334155; border-radius: 1.6mm; display: flex; align-items: center; justify-content: center; font-size: 20pt; line-height: 1; }
+  .ws-arrow i { position: absolute; left: 0.5mm; top: 0.1mm; font-style: normal; font-size: 6pt; color: #64748B; }
+  .ws-arrow.d-up { color: #E11D48; } .ws-arrow.d-down { color: #9333EA; } .ws-arrow.d-left { color: #059669; } .ws-arrow.d-right { color: #EA580C; }
+  .ws-rep { display: flex; align-items: center; gap: 1mm; border: 0.5mm dashed #7C3AED; border-radius: 2mm; padding: 0.8mm 1.2mm; background: #F5F3FF; }
+  .ws-rep b { font-size: 12pt; color: #6D28D9; margin-left: 0.6mm; }
+  .ws-ans { display: flex; align-items: center; gap: 2.4mm; font-size: 12pt; color: #0F172A; flex-wrap: wrap; }
+  .ws-ans .opt { width: 9mm; height: 9mm; border: 0.5mm solid #6D28D9; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-weight: 700; color: #6D28D9; }
+  .ws-blank { display: flex; flex-wrap: wrap; gap: 1.6mm; }
+  .ws-blank span { width: 10.5mm; height: 10.5mm; border: 0.4mm dashed #94A3B8; border-radius: 1.6mm; }
+  .ws-chips { display: flex; gap: 2mm; flex-wrap: wrap; font-size: 10.5pt; }
+  .ws-chips span { border: 0.4mm solid #FDA4AF; background: #FFF1F2; color: #9F1239; border-radius: 3mm; padding: 0.4mm 2.4mm; }
+  .ws-tip { font-size: 9.5pt; color: #5B21B6; }
+  .ws-foot { display: flex; justify-content: space-between; font-size: 9pt; color: #64748B; }
+  .ws-key { flex: 1; display: flex; flex-direction: column; gap: 3mm; }
+  .ws-key .row { border: 0.5mm solid #CBD5E1; border-radius: 3mm; padding: 3mm 4mm; display: flex; flex-direction: column; gap: 2mm; font-size: 11.5pt; color: #0F172A; }
+  .ws-key .row b { font-family: var(--font-title); color: #5B21B6; font-size: 13pt; }
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; animation: none !important; transition: none !important; }
 }
 </style>
@@ -783,7 +846,7 @@ body.edit-mode .edit-bar { display: flex; }
             <button type="button" class="pz-tab active" data-pz="arrive">📍 어디에 도착할까?</button>
             <button type="button" class="pz-tab" data-pz="debug">🐞 오류를 고쳐라</button>
           </div>
-          <span class="pz-score" id="pz-score">⭐ 0 / 0</span>
+          <span class="pz-title-tools"><button type="button" class="pz-ws-btn" id="pz-ws" title="지금 게임 문제 4개를 A4 활동지로 인쇄">🖨️ 활동지</button><span class="pz-score" id="pz-score">⭐ 0 / 0</span></span>
         </div>
         <div class="pz-board-wrap">
           <div class="pz-frame"><div class="pz-inner">
@@ -795,7 +858,7 @@ body.edit-mode .edit-bar { display: flex; }
       </div>
       <div class="pz-right">
         <div class="panel pz-mission">
-          <div class="panel-title">🕵️ 탐정 미션 <small id="pz-level">🐣 새싹 · 4×4</small></div>
+          <div class="panel-title">🕵️ 탐정 미션 <span class="pz-title-tools"><button type="button" class="pz-loop-toggle" id="pz-loop" aria-pressed="false">🔁 반복 끔</button><small id="pz-level">🐣 새싹 · 4×4</small></span></div>
           <div class="pz-mission-body" id="pz-mission"></div>
           <div class="pz-result hidden" id="pz-result"></div>
         </div>
@@ -881,6 +944,7 @@ body.edit-mode .edit-bar { display: flex; }
     <div class="team-grid" id="team-grid"></div>
     <div class="team-foot">
       <button type="button" id="team-close">닫기</button>
+      <button type="button" id="cert-print-team">🖨️ 1등 수료증</button>
       <button type="button" class="award" id="award-open">🏅 시상식 시작</button>
     </div>
   </div>
@@ -894,6 +958,7 @@ body.edit-mode .edit-bar { display: flex; }
     <div class="award-others" id="award-others"></div>
     <div class="award-hint" id="award-hint">화면을 누르거나 Space를 눌러 다음 발표</div>
     <img class="award-cert" id="award-cert" src="assets/img/certificate.jpg" alt="꼬마 로봇 요리사 수료증" draggable="false">
+    <button type="button" class="award-print" id="award-print">🖨️ 수료증 인쇄</button>
     <button type="button" class="award-close" id="award-close">닫기</button>
   </div>
 </div>
@@ -974,6 +1039,9 @@ body.edit-mode .edit-bar { display: flex; }
 <div class="print-menu" id="print-menu">
   <button type="button" data-print="current">📄 지금 버거 주문서 카드 (A4 1장)</button>
   <button type="button" data-print="all">📚 모든 버거 주문서 카드 (A4 15장)</button>
+  <button type="button" data-print="cert">🏅 1등 모둠 수료증 (A4 가로)</button>
+  <button type="button" data-print="ws-arrive">📍 코드 탐정 활동지 — 도착 맞히기 (A4 세로 2장 + 정답)</button>
+  <button type="button" data-print="ws-debug">🐞 코드 탐정 활동지 — 오류 고치기 (A4 세로 2장 + 정답)</button>
   <p>인쇄 창에서 'PDF로 저장'도 고를 수 있어요 · 배경 그래픽 켜기</p>
 </div>
 <div class="edit-bar" id="edit-bar">✏️ 편집 중 — 점선 글을 눌러 고치세요 <button type="button" id="edit-reset">↺ 원래대로</button><button type="button" id="edit-done">✓ 편집 끝내기</button></div>
@@ -1635,10 +1703,11 @@ function pzWalk(cols, rows, start, len, straight = 0.45) {
   return null;
 }
 /* 코드대로 움직인 자리 기록 (벽이면 제자리) */
-function pzRun(cmds) {
-  const p = { ...pz.start }; const trail = [];
+function pzRun(cmds) { return pzRunOn(pz, cmds); }
+function pzRunOn(P, cmds) {
+  const p = { ...P.start }; const trail = [];
   cmds.forEach((c) => {
-    const d = DIRS[c], nx = p.x + d.dx, ny = p.y + d.dy, ok = nx >= 0 && ny >= 0 && nx < pz.cols && ny < pz.rows;
+    const d = DIRS[c], nx = p.x + d.dx, ny = p.y + d.dy, ok = nx >= 0 && ny >= 0 && nx < P.cols && ny < P.rows;
     if (ok) { p.x = nx; p.y = ny; }
     trail.push({ x: p.x, y: p.y, bump: !ok });
   });
@@ -1655,39 +1724,51 @@ function renderPuzzleTabs() {
   $('#view-puzzle').dataset.game = pz.game;
 }
 
-function newPuzzle() {
-  pz.token++; pz.busy = false; closePicker();
-  const hard = pzHard();
-  pz.cols = pz.rows = hard ? 5 : 4;
-  pz.picked = -1; pz.checked = false; pz.solved = false; pz.keyUsed = false; pz.hinted = false; pz.log = [];
+/* 🔁 반복 블록: 도전은 늘 켜짐, 새싹은 선생님이 켜고 끔 (기억됨) */
+const pzLoopOn = () => pzHard() || !!store.get('pzLoopEasy', false);
+function toggleLoopEasy() {
+  if (pzHard() || pz.busy) return;
+  const on = !store.get('pzLoopEasy', false); store.set('pzLoopEasy', on);
+  playSound('click');
+  showToast(on ? '🔁 반복 블록 켜짐: 새싹 문제에도 ×2 묶음이 나와요' : '🔁 반복 블록 꺼짐: 화살표를 하나씩 보여 줘요', 'info');
+  if (pz.game === 'arrive') newPuzzle(); else renderPuzzle();
+}
+
+/* 문제 하나 만들기 (화면 상태를 건드리지 않는 순수 함수 → 화면·활동지 함께 사용) */
+function genPuzzle(game, hard, loop) {
+  const cols = hard ? 5 : 4, rows = cols;
+  const easyLoop = game === 'arrive' && !hard && loop;
   const pool = pzShuffle(levels.map((l) => ({ img: l.previewUrl, name: l.name })));
-  let w = null;
-  for (let t = 0; t < 60 && !w; t++) {
-    pz.start = { x: pzRand(pz.cols), y: pzRand(pz.rows) };
-    const len = pz.game === 'arrive' ? (hard ? 9 + pzRand(4) : 4 + pzRand(2)) : (hard ? 7 + pzRand(3) : 4 + pzRand(3));
-    w = pzWalk(pz.cols, pz.rows, pz.start, len, pz.game === 'arrive' && hard ? 0.78 : 0.45);
-    if (w && pz.game === 'arrive' && hard) {                       // 도전: 반복 블록이 2개 이상 생기는 길만
+  let w = null, start = null;
+  for (let t = 0; t < 400 && !w; t++) {
+    start = { x: pzRand(cols), y: pzRand(rows) };
+    const len = game === 'arrive' ? (hard ? 9 + pzRand(4) : easyLoop ? 5 + pzRand(2) : 4 + pzRand(2)) : (hard ? 7 + pzRand(3) : 4 + pzRand(3));
+    w = pzWalk(cols, rows, start, len, game === 'arrive' && hard ? 0.78 : easyLoop ? 0.72 : 0.45);
+    if (w && game === 'arrive' && hard) {                       // 도전: 반복 블록이 2개 이상 생기는 길만
       const gs = pzGroup(w.dirs);
       if (gs.filter((g) => g.times > 1).length < 2 || gs.length > 8) w = null;
     }
+    if (w && easyLoop) {                                       // 새싹+반복: ×2 묶음이 1개 이상
+      const gs = pzGroup(w.dirs);
+      if (!gs.some((g) => g.times === 2) || gs.length > 5) w = null;
+    }
   }
-  pz.sol = w.dirs.slice();
-  pz.groups = null; pz.missing = 0;
-  if (pz.game === 'arrive') {
-    pz.code = w.dirs.slice();
+  if (!w) return genPuzzle(game, hard, false);
+  const P = { game, hard, cols, rows, start, sol: w.dirs.slice(), groups: null, missing: 0, bugs: 0, extras: 0, orig: [] };
+  if (game === 'arrive') {
+    P.code = w.dirs.slice();
     const n = hard ? 5 : 3;
-    const taken = new Set([pz.start.x + ',' + pz.start.y, w.end.x + ',' + w.end.y]);
+    const taken = new Set([start.x + ',' + start.y, w.end.x + ',' + w.end.y]);
     const cells = [];
-    for (let y = 0; y < pz.rows; y++) for (let x = 0; x < pz.cols; x++) if (!taken.has(x + ',' + y)) cells.push({ x, y, near: Math.abs(x - w.end.x) + Math.abs(y - w.end.y) <= 2 ? 0 : 1 });
+    for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) if (!taken.has(x + ',' + y)) cells.push({ x, y, near: Math.abs(x - w.end.x) + Math.abs(y - w.end.y) <= 2 ? 0 : 1 });
     pzShuffle(cells); cells.sort((a, b) => a.near - b.near);          // 헷갈리는 자리(도착 칸 근처)부터
     const spots = pzShuffle([w.end, ...cells.slice(0, n - 1)]);
-    pz.burgers = spots.map((s, i) => ({ x: s.x, y: s.y, img: pool[i].img, name: pool[i].name }));
-    pz.answer = pz.burgers.findIndex((b) => pzSame(b, w.end));
-    pz.bugs = 0; pz.extras = 0;
-    if (hard) pz.groups = pzGroup(pz.code);
+    P.burgers = spots.map((p, i) => ({ x: p.x, y: p.y, img: pool[i].img, name: pool[i].name }));
+    P.answer = P.burgers.findIndex((b) => pzSame(b, w.end));
+    if (hard || loop) P.groups = pzGroup(P.code);
   } else {
-    pz.burgers = [{ x: w.end.x, y: w.end.y, img: pool[0].img, name: pool[0].name }];
-    pz.answer = 0;
+    P.burgers = [{ x: w.end.x, y: w.end.y, img: pool[0].img, name: pool[0].name }];
+    P.answer = 0;
     let bugged = null;
     for (let t = 0; t < 300 && !bugged; t++) {
       const c = w.dirs.slice();
@@ -1696,11 +1777,19 @@ function newPuzzle() {
       pzShuffle([...c.keys()]).slice(0, swaps).forEach((i) => { const o = Object.keys(DIRS).filter((k) => k !== c[i]); c[i] = o[pzRand(o.length)]; });
       for (let e = 0; e < miss; e++) c.splice(pzRand(c.length), 1);
       for (let e = 0; e < extras; e++) c.splice(1 + pzRand(c.length), 0, Object.keys(DIRS)[pzRand(4)]);
-      if (!pzSame(pzRun(c).end, w.end)) bugged = { c, swaps, extras, miss };   // 버그가 있는 채로는 도착하지 못해야 함
+      if (!pzSame(pzRunOn(P, c).end, w.end)) bugged = { c, swaps, extras, miss };   // 버그가 있는 채로는 도착하지 못해야 함
     }
-    if (!bugged) return newPuzzle();
-    pz.code = bugged.c; pz.orig = bugged.c.slice(); pz.bugs = bugged.swaps; pz.extras = bugged.extras; pz.missing = bugged.miss;
+    if (!bugged) return genPuzzle(game, hard, loop);
+    P.code = bugged.c; P.orig = bugged.c.slice(); P.bugs = bugged.swaps; P.extras = bugged.extras; P.missing = bugged.miss;
   }
+  return P;
+}
+
+function newPuzzle() {
+  pz.token++; pz.busy = false; closePicker();
+  pz.picked = -1; pz.checked = false; pz.solved = false; pz.keyUsed = false; pz.hinted = false; pz.log = [];
+  const P = genPuzzle(pz.game, pzHard(), pzLoopOn());
+  ['cols', 'rows', 'start', 'burgers', 'answer', 'code', 'sol', 'orig', 'groups', 'bugs', 'extras', 'missing'].forEach((k) => { pz[k] = P[k]; });
   pz.changed = pz.code.map(() => false);
   pz.counted = false;
   renderPuzzle(); pzSetResult('');
@@ -1734,6 +1823,10 @@ function pzDot(t, n) {
 function renderPuzzle() {
   const hard = pzHard();
   $('#pz-level').textContent = `${hard ? '🚀 도전' : '🐣 새싹'} · ${pz.cols}×${pz.rows}`;
+  const lt = $('#pz-loop'), lon = pzLoopOn();
+  lt.classList.toggle('on', lon); lt.disabled = hard; lt.setAttribute('aria-pressed', lon ? 'true' : 'false');
+  lt.textContent = hard ? '🔁 반복 켜짐(도전)' : lon ? '🔁 반복 켜짐' : '🔁 반복 끔';
+  lt.title = hard ? '도전 모드는 반복 블록이 늘 나와요' : '새싹 문제에 ×2 반복 블록을 넣을지 고르기';
   const g = $('#pz-grid');
   g.style.gridTemplateColumns = `repeat(${pz.cols}, 1fr)`; g.style.gridTemplateRows = `repeat(${pz.rows}, 1fr)`;
   let h = '';
@@ -2047,7 +2140,7 @@ function bindTeams() {
   $('#team-close').addEventListener('click', closeTeams);
   $('#team-zero').addEventListener('click', () => { if (confirm('모든 모둠의 별을 0개로 되돌릴까요?')) { teams.score = []; renderTeams(); } });
   $('#award-open').addEventListener('click', startAward);
-  $('#award-stage').addEventListener('click', (e) => { if (e.target.closest('#award-close')) closeAward(); else awardNext(); });
+  $('#award-stage').addEventListener('click', (e) => { if (e.target.closest('#award-print')) printCertificate(); else if (e.target.closest('#award-close')) closeAward(); else awardNext(); });
   $('#team-count').addEventListener('change', (e) => { teams.n = +e.target.value; store.set('teamN', teams.n); renderTeams(); });
   const grid = $('#team-grid');
   grid.addEventListener('click', (e) => {
@@ -2280,7 +2373,7 @@ function twRender() {
   const m = Math.floor(tw.total / 60), s = tw.total % 60;
   $('#tw-sub').textContent = `설정 ${m ? m + '분' : ''}${s ? ' ' + s + '초' : ''}`;
   $('#tw-start').textContent = tw.running ? '⏸ 멈춤' : (r <= 0 ? '↺ 다시' : '▶ 시작');
-  document.title = tw.running ? `${fmt(r)} · 말랑말랑 햄버거 학교` : '말랑말랑 햄버거 학교 (v.76 배포판)';
+  document.title = tw.running ? `${fmt(r)} · 말랑말랑 햄버거 학교` : '말랑말랑 햄버거 학교 (v.77)';
 }
 function twTick() {
   const r = (tw.endAt - Date.now()) / 1000;
@@ -2362,6 +2455,113 @@ function printCards(which) {
   const imgs = $$('#print-area img');
   Promise.all(imgs.map((im) => im.complete ? 0 : new Promise((r) => { im.onload = im.onerror = r; setTimeout(r, 3000); })))
     .then(() => { window.print(); document.title = old; });
+}
+
+/* 공통 인쇄: 그림이 다 뜬 뒤 인쇄 창 (세로 활동지는 잠깐 A4 세로로) */
+function runPrint(title, portrait) {
+  const old = document.title;
+  document.title = title;
+  let st = $('#print-portrait-style');
+  if (st) st.remove();
+  document.documentElement.classList.toggle('print-portrait', !!portrait);
+  document.body.classList.toggle('print-portrait', !!portrait);
+  if (portrait) { st = document.createElement('style'); st.id = 'print-portrait-style'; st.textContent = '@page { size: A4 portrait; margin: 0; }'; document.head.appendChild(st); }
+  const imgs = $$('#print-area img');
+  return Promise.all(imgs.map((im) => im.complete ? 0 : new Promise((r) => { im.onload = im.onerror = r; setTimeout(r, 3000); })))
+    .then(() => (document.fonts ? document.fonts.ready : 0))
+    .then(() => { window.print(); document.title = old; });
+}
+function clearPrintMode() {
+  const st = $('#print-portrait-style'); if (st) st.remove();
+  document.documentElement.classList.remove('print-portrait'); document.body.classList.remove('print-portrait');
+}
+const todayKo = () => { const d = new Date(); return `${d.getFullYear()}년 ${d.getMonth() + 1}월 ${d.getDate()}일`; };
+
+/* 🏅 1등 모둠 수료증 (A4 가로, 동점이면 모둠마다 한 장) */
+function topTeamNames() {
+  const v = Array.from({ length: teams.n }, (_, i) => teams.score[i] || 0), top = Math.max(...v);
+  return top > 0 ? v.map((x, i) => (x === top ? teamName(i) : null)).filter(Boolean) : [];
+}
+function printCertificate() {
+  togglePrintMenu(false);
+  const names = topTeamNames();
+  if (!names.length) { showToast('🏆 점수판에서 먼저 별을 주세요! 1등 모둠이 정해지면 수료증을 인쇄해요.', 'bad'); return; }
+  const top = Math.max(...Array.from({ length: teams.n }, (_, i) => teams.score[i] || 0));
+  const teacher = ($('#teacher-names').textContent || '').trim();
+  $('#print-area').innerHTML = names.map((n) => `<section class="print-page cert-page">
+      <div class="cert-box">
+        <img src="assets/img/certificate.jpg" alt="">
+        <div class="cert-name${n.length > 6 ? ' small' : ''}">🏅 ${esc(n)}</div>
+        <div class="cert-date">${todayKo()}</div>
+        <div class="cert-teacher">${teacher ? '강사 ' + esc(teacher) : ''}</div>
+      </div>
+      <div class="cert-cap"><p><b>${esc(n)}</b>은(는) 순서(순차 구조)를 척척 지켜 마법의 햄버거를 완성했기에<br>이 꼬마 로봇 요리사 수료증을 드립니다. (★ ${top}개)</p><span>${todayKo()}${teacher ? ' · 강사 ' + esc(teacher) : ''}</span></div>
+    </section>`).join('');
+  runPrint(`햄버거학교_수료증_${names.join('_')}`, false);
+}
+
+/* 🕵️ 코드 탐정 활동지 (A4 세로: 장당 2문제 × 2장 + 강사용 정답표) */
+function wsArrows(code) { return code.map((d, i) => `<span class="ws-arrow d-${d}"><i>${i + 1}</i>${DIRS[d].sym}</span>`).join(''); }
+function wsCodeHTML(P) {
+  if (P.groups) return P.groups.map((g, n) => g.times === 1
+    ? `<span class="ws-arrow d-${g.pat[0]}"><i>${n + 1}</i>${DIRS[g.pat[0]].sym}</span>`
+    : `<span class="ws-rep">${g.pat.map((d) => `<span class="ws-arrow d-${d}">${DIRS[d].sym}</span>`).join('')}<b>×${g.times}</b></span>`).join('');
+  return wsArrows(P.code);
+}
+function wsBoardHTML(P) {
+  let h = `<div class="ws-board" style="grid-template-columns:repeat(${P.cols},1fr);grid-template-rows:repeat(${P.rows},1fr)">`;
+  for (let y = 0; y < P.rows; y++) for (let x = 0; x < P.cols; x++) {
+    const st = pzSame({ x, y }, P.start), bi = P.burgers.findIndex((b) => b.x === x && b.y === y);
+    h += `<div class="ws-cell${(x + y) % 2 ? ' alt' : ''}${st ? ' start' : ''}">`;
+    if (st) h += `<img src="assets/img/kion.png" alt=""><span class="st">출발</span>`;
+    else if (bi >= 0) h += `<img src="${P.burgers[bi].img}" alt="">${P.game === 'arrive' ? `<b class="tag">${PZ_LETTERS[bi]}</b>` : ''}`;
+    h += '</div>';
+  }
+  return h + '</div>';
+}
+function wsQuestionHTML(P, no) {
+  const lv = `${P.hard ? '🚀 도전' : '🐣 새싹'} · ${P.cols}×${P.rows}`;
+  if (P.game === 'arrive') return `<div class="ws-q">
+      <div class="ws-qt"><em>${no}</em>요리사 키온이 아래 코드대로 움직이면 어느 버거에 도착할까요? <small style="font-size:9pt;color:#64748B">${lv}</small></div>
+      <div class="ws-body">${wsBoardHTML(P)}
+        <div class="ws-right">
+          <div class="ws-lbl">📜 요리사 코드 (화살표 하나에 한 칸)</div>
+          <div class="ws-code">${wsCodeHTML(P)}</div>
+          ${P.groups ? '<div class="ws-tip">🔁 점선 상자는 반복 블록! 상자 안 화살표를 ×숫자만큼 되풀이해요.</div>' : ''}
+          <div class="ws-lbl">✏️ 판 위에 연필로 길을 그려 보세요.</div>
+          <div class="ws-ans">도착하는 버거에 ○ 하세요: ${P.burgers.map((_, i) => `<span class="opt">${PZ_LETTERS[i]}</span>`).join('')}</div>
+        </div></div></div>`;
+  const chips = [P.bugs ? `🐞 틀린 화살표 ${P.bugs}개` : '', P.extras ? `🗑 필요 없는 화살표 ${P.extras}개` : '', P.missing ? `➕ 빠진 화살표 ${P.missing}개` : ''].filter(Boolean);
+  return `<div class="ws-q">
+      <div class="ws-qt"><em>${no}</em>키온은 <b>${esc(P.burgers[0].name)}</b>까지 가야 해요. 코드 속 버그를 찾아 고쳐 주세요! <small style="font-size:9pt;color:#64748B">${lv}</small></div>
+      <div class="ws-body">${wsBoardHTML(P)}
+        <div class="ws-right">
+          <div class="ws-chips">${chips.map((c) => `<span>${c}</span>`).join('')}</div>
+          <div class="ws-lbl">📜 버그가 숨은 코드</div>
+          <div class="ws-code">${wsArrows(P.code)}</div>
+          <div class="ws-lbl">✏️ 고친 코드를 칸에 화살표로 써 보세요 (${P.sol.length}칸)</div>
+          <div class="ws-blank">${P.sol.map(() => '<span></span>').join('')}</div>
+        </div></div></div>`;
+}
+function printWorksheet(game) {
+  togglePrintMenu(false);
+  const hard = pzHard(), loop = pzLoopOn(), N = 4;
+  const list = Array.from({ length: N }, () => genPuzzle(game, hard, loop));
+  const gname = game === 'arrive' ? '📍 어디에 도착할까?' : '🐞 오류를 고쳐라';
+  const head = (sub) => `<div class="ws-head"><h1>🕵️ 코드 탐정 활동지 — ${gname}<small>${sub}</small></h1><div class="ws-who"><span>모둠</span><span>이름</span></div></div>`;
+  const foot = (p) => `<div class="ws-foot"><span>말랑말랑 햄버거 학교 · ${hard ? '🚀 도전' : '🐣 새싹'}${game === 'arrive' && loop ? ' · 🔁 반복 블록' : ''}</span><span>${p} · Copyright (c) Zzang_AA · ON-Edu</span></div>`;
+  let h = '';
+  for (let pg = 0; pg < N / 2; pg++) {
+    h += `<section class="print-page ws-page">${head(game === 'arrive' ? '코드를 한 칸씩 따라가 도착할 버거를 맞혀요' : '코드를 따라가 보고 틀린 곳을 찾아 고쳐요')}
+      ${wsQuestionHTML(list[pg * 2], pg * 2 + 1)}${wsQuestionHTML(list[pg * 2 + 1], pg * 2 + 2)}${foot(`${pg + 1} / ${N / 2}쪽`)}</section>`;
+  }
+  h += `<section class="print-page ws-page"><div class="ws-head"><h1>🔑 강사용 정답표 — ${gname}<small>학생에게 나눠 주지 마세요</small></h1><div class="ws-who">${todayKo()}</div></div>
+    <div class="ws-key">${list.map((P, i) => `<div class="row"><b>${i + 1}번 ${game === 'arrive' ? `정답: ${PZ_LETTERS[P.answer]} 버거 (${esc(P.burgers[P.answer].name)})` : `정답 코드 (${P.sol.length}칸) — ${esc(P.burgers[0].name)}까지`}</b>
+      <div class="ws-code">${wsArrows(P.sol)}</div>
+      ${game === 'debug' ? `<div class="ws-lbl">버그 코드: 틀린 ${P.bugs}개 · 필요 없는 ${P.extras}개 · 빠진 ${P.missing}개 — 정답과 칸마다 비교해 보세요</div>` : (P.groups ? '<div class="ws-lbl">반복 블록을 풀어 쓴 길이에요</div>' : '')}</div>`).join('')}</div>
+    ${foot('정답')}</section>`;
+  $('#print-area').innerHTML = h;
+  runPrint(`햄버거학교_코드탐정활동지_${game === 'arrive' ? '도착맞히기' : '오류고치기'}_${hard ? '도전' : '새싹'}`, true);
 }
 
 /* ═════════ 편집 모드 (W) ═════════ */
@@ -2534,14 +2734,23 @@ $('#tw-name').addEventListener('change', () => store.set('timer', { total: tw.to
 $('.tw-head').addEventListener('dblclick', (e) => { if (e.target.tagName !== 'INPUT') twSize($('#timer-win').dataset.size === 'full' ? 'large' : 'full'); });
 $('#slot-go').addEventListener('click', spinSlot);
 $('#slot-close').addEventListener('click', () => toggleSlot(false));
-$$('[data-print]').forEach((b) => b.addEventListener('click', () => printCards(b.dataset.print)));
+$$('[data-print]').forEach((b) => b.addEventListener('click', () => {
+  const k = b.dataset.print;
+  if (k === 'cert') printCertificate();
+  else if (k === 'ws-arrive') printWorksheet('arrive');
+  else if (k === 'ws-debug') printWorksheet('debug');
+  else printCards(k);
+}));
+$('#pz-loop').addEventListener('click', toggleLoopEasy);
+$('#pz-ws').addEventListener('click', () => printWorksheet(pz.game));
+$('#cert-print-team').addEventListener('click', printCertificate);
 $('#edit-done').addEventListener('click', () => setEditMode(false));
 $('#edit-reset').addEventListener('click', () => { if (confirm('고친 글과 대본을 모두 처음 상태로 되돌릴까요?')) { store.set('edits', {}); store.set('notes', {}); location.reload(); } });
 $('#teacher-edit').addEventListener('click', editTeacher);
 $('#teacher-names').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); if (!document.body.classList.contains('edit-mode')) editTeacher(); } });
 window.addEventListener('resize', syncNotesBarOffset);
 document.addEventListener('fullscreenchange', syncNotesBarOffset);
-window.addEventListener('afterprint', () => { $('#print-area').innerHTML = ''; });
+window.addEventListener('afterprint', () => { $('#print-area').innerHTML = ''; clearPrintMode(); });
 
 /* ═════════ 시작 ═════════ */
 (function boot() {
