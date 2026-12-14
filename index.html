@@ -2,7 +2,12 @@
 <!--
   Copyright (c) Zzang_AA / Copyright (c) ON-Edu. All rights reserved.
   Made with: Claude Code · zzangaa-classroom-slides v.6.0 · 2026-12-14
-  File: 말랑말랑 햄버거 학교_v.83_발표모드_20261214.html
+  File: 말랑말랑 햄버거 학교_v.84_몸코딩·함께만들기_20261214.html
+  [v.84 업데이트 요약]
+  - ❓ 코딩 학교 '몸으로 코딩' 안내 창: 코더·봇·주방장 2~3명 한 팀, 바닥 판·모형으로 하는 언플러그드 활동 순서
+  - ❓ 만들기 주방 '모형으로 함께 만들기' 안내 창 + 버거마다 👤 혼자(1세트) / 👥 2인 팀(2세트) 배지(마우스를 올리면 설명), 모험 목록 카드에도 배지
+  - ⌨️ 단축키는 같은 키로 열고 닫기: G·M 모험 목록, Q 집중 벨, T 타이머, 0 처음 화면 ↔ 하던 화면
+  - 🔔 집중 벨 소리 크게·길게: 차임 아르페지오 2번(약 2.6초), 음량 올림(압축기로 찢어짐 방지), 카드 4초 동안 표시, 다시 Q·클릭·Esc로 바로 끔
   [v.83 업데이트 요약]
   - 📺 코딩 학교 '발표 모드'(판 위 단추 또는 V 키): 위 메뉴·왼쪽 목표 칸·작은 도구 숨김 → 판·나의 코드·화살표 단추만 크게. ✕ 단추·V·Esc로 끝, 다른 화면으로 가면 저절로 끝
   [v.82 업데이트 요약]
@@ -60,7 +65,7 @@
 <meta name="application-name" content="햄버거 코딩 학교">
 <meta name="apple-mobile-web-app-title" content="햄버거 코딩 학교">
 <meta name="mobile-web-app-capable" content="yes">
-<title>말랑말랑 햄버거 학교 (v.83)</title>
+<title>말랑말랑 햄버거 학교 (v.84)</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%233B82F6'/%3E%3Cstop offset='1' stop-color='%231E3A8A'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Cpath d='M12 30c0-10 9-16 20-16s20 6 20 16z' fill='%23F59E0B'/%3E%3Ccircle cx='24' cy='22' r='1.6' fill='%23FFF7ED'/%3E%3Ccircle cx='32' cy='19' r='1.6' fill='%23FFF7ED'/%3E%3Ccircle cx='40' cy='22' r='1.6' fill='%23FFF7ED'/%3E%3Cpath d='M10 33c4 3 7-1 11 1s7-2 11 0 7-2 11 0 6 1 11-1v3H10z' fill='%2322C55E'/%3E%3Crect x='11' y='36' width='42' height='7' rx='3.5' fill='%237C2D12'/%3E%3Cpath d='M12 45h40c0 4-4 6-8 6H20c-4 0-8-2-8-6z' fill='%23F59E0B'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <link rel="manifest" href="manifest.webmanifest">
@@ -766,6 +771,33 @@ body.code-present #view-coding .dir-btn { font-size: clamp(20px, min(2.8vw, 5.4d
 body.code-present #present-exit { display: inline-flex; align-items: center; gap: .3em; font-size: clamp(13px, min(1.3vw, 2.4dvh), 22px); padding: .3em .9em; border-radius: 999px; background: #0F172A; color: #FFFFFF; border: none; }
 #present-btn { white-space: nowrap; }
 
+/* v.84 안내 단추·세트 배지 */
+.help-chip { font-family: var(--font-body); font-size: var(--fs-ui); padding: .2em .7em; border-radius: 999px; border: 2px solid var(--primary-strong); background: #FFFFFF; color: var(--primary-strong); white-space: nowrap; }
+.help-chip:hover { background: var(--bg-tint); }
+.set-badge { display: inline-flex; align-items: center; gap: .25em; font-family: var(--font-body); font-size: var(--fs-ui); padding: .15em .65em; border-radius: 999px; white-space: nowrap; cursor: help; vertical-align: middle; }
+.set-badge.solo { background: #ECFDF5; color: #047857; border: 1.5px solid #6EE7B7; }
+.set-badge.duo { background: #FFF7ED; color: #C2410C; border: 1.5px solid #FDBA74; }
+.preview-label { display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; }
+.lv-card .set-badge { font-size: .85em; padding: .05em .5em; }
+.help-modal { background: rgba(15, 23, 42, .72); }
+.role-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(8px, 1vw, 14px); }
+.role { border-radius: 16px; padding: clamp(8px, 1.4vh, 14px) clamp(10px, 1vw, 14px); text-align: center; font-size: clamp(13px, min(2.2vh, 1.3vw), 21px); line-height: 1.4; word-break: keep-all; color: var(--text-body); }
+.role .ico { font-size: 2.1em; line-height: 1.1; display: block; }
+.role b { display: block; font-family: var(--font-title); font-size: 1.25em; margin: .15em 0 .25em; }
+.role.coder { background: #EFF6FF; border: 2px solid #93C5FD; } .role.coder b { color: #1D4ED8; }
+.role.bot { background: #F5F3FF; border: 2px solid #C4B5FD; } .role.bot b { color: #6D28D9; }
+.role.chef { background: #FFF7ED; border: 2px solid #FDBA74; } .role.chef b { color: #C2410C; }
+.help-body.one { grid-template-columns: 1fr 1fr; }
+.help-col { display: flex; flex-direction: column; gap: clamp(8px, 1.4vh, 14px); min-height: 0; }
+.set-row { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(8px, 1vw, 14px); }
+.set-card { border-radius: 16px; padding: clamp(8px, 1.4vh, 14px) clamp(10px, 1vw, 16px); font-size: clamp(13px, min(2.2vh, 1.3vw), 21px); line-height: 1.45; word-break: keep-all; }
+.set-card h3 { font-family: var(--font-title); font-size: 1.2em; margin-bottom: .25em; }
+.set-card.solo { background: #ECFDF5; border: 2px solid #6EE7B7; } .set-card.solo h3 { color: #047857; }
+.set-card.duo { background: #FFF7ED; border: 2px solid #FDBA74; } .set-card.duo h3 { color: #C2410C; }
+.kit-line { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: center; padding: clamp(6px, 1vh, 10px); border-radius: 14px; background: #F8FAFC; border: 1px solid var(--border-subtle); font-size: clamp(12px, min(2vh, 1.2vw), 18px); }
+.kit-line img { height: clamp(26px, 5vh, 52px); width: auto; }
+.kit-line span { color: var(--text-sub); }
+
 @media print {
   @page { size: A4 landscape; margin: 0; }
   html, body { width: 297mm; height: auto !important; overflow: visible !important; background: #FFFFFF; }
@@ -894,7 +926,7 @@ body.code-present #present-exit { display: inline-flex; align-items: center; gap
 
       <div class="panel board-panel">
         <div class="sys-bar">
-          <div class="sys-left"><span>ON-Edu System</span><button type="button" class="mini-btn" id="newmap-btn">🗺️ 새 지도</button><button type="button" class="mini-btn" id="present-btn" title="판과 화살표만 크게 (V 키)">📺 발표 모드</button><button type="button" id="present-exit" title="발표 모드 끝 (V 또는 Esc)">✕ 발표 모드 끝</button></div>
+          <div class="sys-left"><span>ON-Edu System</span><button type="button" class="mini-btn" id="newmap-btn">🗺️ 새 지도</button><button type="button" class="mini-btn" id="present-btn" title="판과 화살표만 크게 (V 키)">📺 발표 모드</button><button type="button" class="mini-btn" id="code-help" title="코더·봇·주방장 — 교실 바닥에서 하는 몸 코딩 안내">❓ 몸으로 코딩</button><button type="button" id="present-exit" title="발표 모드 끝 (V 또는 Esc)">✕ 발표 모드 끝</button></div>
           <div class="sys-left">
             <span class="coord">X: <b id="pos-x">-</b></span>
             <span class="coord">Y: <b id="pos-y">-</b></span>
@@ -979,7 +1011,7 @@ body.code-present #present-exit { display: inline-flex; align-items: center; gap
         </div>
       </div>
       <div class="panel preview-panel">
-        <div class="preview-label">📸 목표 모습 (미리보기)</div>
+        <div class="preview-label">📸 목표 모습 <span id="mk-set"></span><button type="button" class="help-chip" id="make-help" title="햄버거 모형으로 혼자·짝과 함께 만드는 법">❓ 함께 만들기</button></div>
         <div class="preview-box" id="making-preview"></div>
         <button type="button" class="btn-complete" id="complete-btn">🍔 멋진 햄버거 완성!</button>
       </div>
@@ -1122,6 +1154,54 @@ body.code-present #present-exit { display: inline-flex; align-items: center; gap
       <button type="button" id="team-close">닫기</button>
       <button type="button" id="cert-print-team">🖨️ 1등 수료증</button>
       <button type="button" class="award" id="award-open">🏅 시상식 시작</button>
+    </div>
+  </div>
+</div>
+<!-- ❓ 코딩 학교: 몸으로 코딩 -->
+<div id="code-help-modal" class="modal help-modal" role="dialog" aria-modal="true" aria-label="몸으로 코딩 안내">
+  <div class="help-card">
+    <div class="help-head"><h2>🏃 몸으로 코딩 — 코더 · 봇 · 주방장</h2><button type="button" data-close="code-help-modal">닫기</button></div>
+    <div class="help-body one">
+      <div class="help-col">
+        <div class="role-grid">
+          <div class="role coder"><span class="ico">🧑‍💻</span><b>코더</b>화면을 보고<br>"위로 한 칸!"<br>명령을 하나씩 말해요</div>
+          <div class="role bot"><span class="ico">🤖</span><b>봇</b>들은 명령대로만<br>한 칸씩 움직이고<br>재료를 집어 와요</div>
+          <div class="role chef"><span class="ico">👨‍🍳</span><b>주방장</b>받은 재료를<br>주문서 순서대로<br>모형에 쌓아요</div>
+        </div>
+        <div class="help-box tip"><h3>👥 2명이면?</h3>코더가 주방장도 함께 해요. 3명 넘으면 봇을 두 명(번갈아)으로!</div>
+        <div class="help-box"><h3>📏 약속 3가지</h3><ul><li>봇은 <b>명령 없이 움직이지 않기</b></li><li>코더는 <b>손가락으로 가리키지 않기</b> — 말로만!</li><li>틀리면 "버그!" 외치고 그 칸부터 다시</li></ul></div>
+      </div>
+      <div class="help-steps">
+        <div class="help-step"><b class="n">1</b><div><strong>판 준비</strong><br>바닥에 테이프로 칸(가·나·다 / 1·2·3)을 만들거나 책상 줄을 판으로 써요. 재료 모형을 화면과 같은 칸에 놓아요.</div></div>
+        <div class="help-step"><b class="n">2</b><div><strong>화면 띄우기</strong><br>모험을 고르고 📺 발표 모드(V). 판 번호가 재료를 모을 순서예요.</div></div>
+        <div class="help-step"><b class="n">3</b><div><strong>코드 말하기 → 움직이기</strong><br>코더가 한 줄씩 말하면 봇이 한 칸씩. 재료 칸에 닿으면 집어서 주방장에게!</div></div>
+        <div class="help-step"><b class="n">4</b><div><strong>쌓기</strong><br>주방장은 받은 순서대로 쌓아요. 순서가 다르면 코드를 고쳐요(디버깅).</div></div>
+        <div class="help-step"><b class="n">5</b><div><strong>화면으로 확인</strong><br>같은 코드를 화면에 넣고 ✨ 출발! 완성되면 역할을 바꿔요.</div></div>
+        <div class="help-step"><b class="n">💡</b><div>👥 <strong>2세트 버거</strong>(모험 5부터)는 두 팀이 모형을 합쳐서 해요.</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- ❓ 만들기 주방: 모형으로 함께 만들기 -->
+<div id="make-help-modal" class="modal help-modal" role="dialog" aria-modal="true" aria-label="모형으로 함께 만들기 안내">
+  <div class="help-card">
+    <div class="help-head"><h2>🍔 모형으로 함께 만들기 — 혼자에서 짝으로</h2><button type="button" data-close="make-help-modal">닫기</button></div>
+    <div class="help-body one">
+      <div class="help-col">
+        <div class="kit-line"><span>모형 1세트 =</span><img src="assets/img/ing-bun-bottom.png" alt="아래 빵"><img src="assets/img/ing-patty.png" alt="패티"><img src="assets/img/ing-cheese.png" alt="치즈"><img src="assets/img/ing-tomato.png" alt="토마토"><img src="assets/img/ing-lettuce.png" alt="양상추"><img src="assets/img/ing-bun-top.png" alt="위 빵"><span>각 1개</span></div>
+        <div class="set-row">
+          <div class="set-card solo"><h3>👤 혼자 · 1세트</h3>모험 <b>1~4</b><br>같은 재료가 한 번씩만 나와요.<br>내 세트 하나로 완성!</div>
+          <div class="set-card duo"><h3>👥 2인 팀 · 2세트</h3>모험 <b>5~15</b><br>같은 재료가 두 번 나와요.<br>짝과 세트를 합쳐야 완성!</div>
+        </div>
+        <div class="help-box tip"><h3>💡 어떻게 알아요?</h3>미리보기 위·모험 목록(G)의 <b>👤 / 👥 배지</b>를 보면 돼요. 남는 빵은 옆에 두어요.</div>
+      </div>
+      <div class="help-steps">
+        <div class="help-step"><b class="n">1</b><div><strong>짝 정하기</strong><br>👥 버거가 나오면 옆 친구와 세트를 한 책상에 모아요.</div></div>
+        <div class="help-step"><b class="n">2</b><div><strong>역할 나누기</strong><br>📋 <b>주문 담당</b>: 주문서를 읽고 재료를 건네요.<br>🧱 <b>쌓기 담당</b>: 받은 재료를 아래부터 쌓아요.</div></div>
+        <div class="help-step"><b class="n">3</b><div><strong>한 칸씩</strong><br>👀 하나씩 → 「다음 재료 ▶」를 누를 때마다 하나 쌓기.</div></div>
+        <div class="help-step"><b class="n">4</b><div><strong>확인하고 완성</strong><br>📋 전체로 순서를 맞춰 보고 🍔 완성! 다음 버거는 역할 바꾸기.</div></div>
+        <div class="help-step"><b class="n">🧩</b><div><strong>모형이 모자라면</strong><br>🧩 순서 맞추기(카드)로 먼저 순서를 익히고 쌓아요.</div></div>
+      </div>
     </div>
   </div>
 </div>
@@ -1391,7 +1471,10 @@ function setPresent(on) {
   if (typeof renderCommands === 'function') renderCommands();
 }
 const isPresent = () => document.body.classList.contains('code-present');
+let prevMode = null;
+function toggleCover() { if (mode === 'cover') { if (prevMode) setMode(prevMode); } else showCover(); }
 function setMode(m) {
+  if (m === 'cover' && mode && mode !== 'cover') prevMode = mode;
   if (m !== 'coding' && document.body.classList.contains('code-present')) document.body.classList.remove('code-present');
   mode = m;
   document.body.classList.toggle('on-cover', m === 'cover');
@@ -1782,9 +1865,17 @@ function levelPicture(level) {
   return `<img src="${level.previewUrl}" alt="${esc(level.name)}" draggable="false">`;
 }
 
+const setsNeeded = (l) => (l && l.target.some((id) => /-2$/.test(id))) ? 2 : 1;
+function setBadgeHTML(l) {
+  if (!l) return '';
+  return setsNeeded(l) === 2
+    ? `<span class="set-badge duo" data-tip="👥 2인 팀 · 모형 2세트" data-tip-sub="같은 재료가 두 번 나와요 — 짝과 세트를 합쳐요">👥 2인 팀</span>`
+    : `<span class="set-badge solo" data-tip="👤 혼자 · 모형 1세트" data-tip-sub="내 세트 하나로 만들 수 있어요">👤 혼자</span>`;
+}
 function initMakingLevel() {
   initDropdown();
   const level = getLevel();
+  $('#mk-set').innerHTML = setBadgeHTML(level);
   makeStep = 0;
   $('#making-preview').innerHTML = '';
   if (!level) {
@@ -2573,7 +2664,7 @@ function openMenu() {
     return `<button type="button" class="lv-card ${levelIdx === i ? 'cur' : ''}" data-lv="${i}">
       <div class="lv-img">${levelPicture(l)}</div>
       <b>${i === 'custom' ? '🍔' : l.id + '.'} ${esc(l.name)}</b>
-      <small><span>${l.cols}×${l.rows} 도마 · 재료 ${l.target.length}개</span><span>${stars}</span></small></button>`;
+      <small><span>${l.cols}×${l.rows} 도마 · 재료 ${l.target.length}개</span><span>${stars} ${setBadgeHTML(l)}</span></small></button>`;
   }).join('');
   grid.querySelectorAll('.lv-card').forEach((b) => b.addEventListener('click', () => {
     const v = b.dataset.lv; levelIdx = v === 'custom' ? 'custom' : +v;
@@ -2646,13 +2737,38 @@ function syncNotesBarOffset() {
 /* ═════════ 집중 벨 (Q) ═════════ */
 let bellTimer = 0;
 const isBellOpen = () => $('#bell-overlay').classList.contains('show');
+/* 집중 벨 소리: C5-E5-G5-C6 크리스탈 차임 2번(약 2.6초), 기음+2배음, 압축기로 크게 */
+const FOCUS_BELL = { durationMs: 4000, volume: 0.8, rounds: 2, gap: 0.14, roundGap: 1.0 };
+let bellBus = null;
+function bellSound() {
+  const ctx = ac(); if (!ctx) return;
+  stopBellSound();
+  const comp = ctx.createDynamicsCompressor(); comp.threshold.value = -14; comp.ratio.value = 6; comp.attack.value = 0.003; comp.release.value = 0.25;
+  const bus = ctx.createGain(); bus.gain.value = FOCUS_BELL.volume; bus.connect(comp); comp.connect(ctx.destination);
+  bellBus = bus;
+  const now = ctx.currentTime;
+  for (let r = 0; r < FOCUS_BELL.rounds; r++) [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
+    const t = now + r * FOCUS_BELL.roundGap + i * FOCUS_BELL.gap, last = i === 3, dur = last ? 2.2 : 1.6;
+    [[f, 0.55], [f * 2, 0.16], [f * 3, 0.05]].forEach(([fr, lv]) => {
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = 'sine'; o.frequency.value = fr;
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(lv, t + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      o.connect(g); g.connect(bus); o.start(t); o.stop(t + dur + 0.05);
+    });
+  });
+}
+function stopBellSound() {
+  if (!bellBus) return;
+  try { const ctx = ac(); bellBus.gain.cancelScheduledValues(ctx.currentTime); bellBus.gain.setValueAtTime(bellBus.gain.value, ctx.currentTime); bellBus.gain.linearRampToValueAtTime(0, ctx.currentTime + 0.12); } catch (e) {}
+  bellBus = null;
+}
 function ringFocusBell() {
   if (isBellOpen()) return;
-  playSound('chime', true);
+  try { bellSound(); } catch (e) {}
   $('#bell-overlay').classList.add('show');
-  clearTimeout(bellTimer); bellTimer = setTimeout(hideBell, 2600);
+  clearTimeout(bellTimer); bellTimer = setTimeout(() => { $('#bell-overlay').classList.remove('show'); }, FOCUS_BELL.durationMs);
 }
-function hideBell() { $('#bell-overlay').classList.remove('show'); }
+function hideBell() { clearTimeout(bellTimer); stopBellSound(); $('#bell-overlay').classList.remove('show'); }
 
 /* ═════════ 타이머 (T) ═════════ */
 const tw = { total: 180, remain: 180, endAt: 0, running: false, iv: 0, lastSize: 'large', lastTick: -1 };
@@ -2668,7 +2784,7 @@ function twRender() {
   const m = Math.floor(tw.total / 60), s = tw.total % 60;
   $('#tw-sub').textContent = `설정 ${m ? m + '분' : ''}${s ? ' ' + s + '초' : ''}`;
   $('#tw-start').textContent = tw.running ? '⏸ 멈춤' : (r <= 0 ? '↺ 다시' : '▶ 시작');
-  document.title = tw.running ? `${fmt(r)} · 말랑말랑 햄버거 학교` : '말랑말랑 햄버거 학교 (v.83)';
+  document.title = tw.running ? `${fmt(r)} · 말랑말랑 햄버거 학교` : '말랑말랑 햄버거 학교 (v.84)';
 }
 function twTick() {
   const r = (tw.endAt - Date.now()) / 1000;
@@ -2702,7 +2818,6 @@ function twSize(sz) { const w = $('#timer-win'); w.dataset.size = sz; if (sz !==
 function toggleTimer() {
   const w = $('#timer-win');
   if (w.classList.contains('hidden')) { w.classList.remove('hidden'); twSize(tw.lastSize); twRender(); }
-  else if (w.dataset.size === 'mini') twSize(tw.lastSize);
   else closeTimer();
 }
 function closeTimer() {
@@ -2915,6 +3030,7 @@ function setDifficulty(d) {
 }
 function closeAllOverlays() {
   if (isBellOpen()) { hideBell(); return; }
+  const hm = document.querySelector('.help-modal.open'); if (hm) { hm.classList.remove('open'); return; }
   if (isPresent() && !document.querySelector('.modal.open')) { setPresent(false); return; }
   if ($('#qr-modal').classList.contains('open')) { closeQR(); return; }
   if ($('#lab-help-modal').classList.contains('open')) { $('#lab-help-modal').classList.remove('open'); return; }
@@ -2941,7 +3057,7 @@ function isTyping() {
 const SHORTCUTS = {
   KeyB: () => toggleBar(), KeyF: toggleFullscreen, KeyS: () => toggleNotes(), KeyT: toggleTimer,
   KeyP: () => togglePrintMenu(), KeyG: openMenu, KeyM: openMenu, KeyH: toggleHeader,
-  Digit0: showCover, Numpad0: showCover, KeyQ: ringFocusBell, KeyV: () => { if (mode === 'coding') setPresent(!isPresent()); },
+  Digit0: toggleCover, Numpad0: toggleCover, KeyQ: ringFocusBell, KeyV: () => { if (mode === 'coding') setPresent(!isPresent()); },
   KeyW: () => setEditMode(!document.body.classList.contains('edit-mode')),
 };
 document.addEventListener('keydown', (e) => {
@@ -2950,13 +3066,13 @@ document.addEventListener('keydown', (e) => {
   if ($('#blackout').classList.contains('on')) { e.preventDefault(); $('#blackout').classList.remove('on'); return; }
   if (e.code === 'Escape') { if (isTyping()) document.activeElement.blur(); closeAllOverlays(); return; }
   if (isTyping() || e.isComposing) return;
-  if (isBellOpen()) { e.preventDefault(); return; }
+  if (isBellOpen()) { e.preventDefault(); if (e.code === 'KeyQ' && !e.repeat) hideBell(); return; }
   if (e.code === 'Period') { e.preventDefault(); $('#blackout').classList.add('on'); return; }   // 포인터 화면 끄기
   if ($('#story-modal').classList.contains('open') && ['ArrowRight', 'Space', 'PageDown', 'Enter'].includes(e.code)) { e.preventDefault(); nextStory(); return; }
   if ($('#award-modal').classList.contains('open')) { if (['Space', 'Enter', 'ArrowRight', 'PageDown'].includes(e.code)) { e.preventDefault(); awardNext(); } return; }
   if ($('#team-modal').classList.contains('open')) return;
   if ($('#success-modal').classList.contains('open')) { if (e.code === 'Enter') { e.preventDefault(); goToNextLevel(); } return; }
-  if ($('#menu-modal').classList.contains('open')) return;
+  if ($('#menu-modal').classList.contains('open')) { if ((e.code === 'KeyG' || e.code === 'KeyM') && !e.repeat) { e.preventDefault(); closeMenu(); } return; }
   const fn = SHORTCUTS[e.code];
   if (fn) { if (e.repeat) return; e.preventDefault(); fn(); return; }
   if (mode === 'coding') {
@@ -2998,6 +3114,10 @@ $('#restart-btn').addEventListener('click', resetLevel);
 $('#diff-btn').addEventListener('click', () => { setDifficulty(difficulty === 'easy' ? 'hard' : 'easy'); playSound('click'); showToast(difficulty === 'easy' ? '🐣 새싹 모드: 번호와 길 미리보기가 보여요' : '🚀 도전 모드: 머릿속으로 길을 그려 봐요!', 'info'); });
 $('#header-peek').addEventListener('click', toggleHeader);
 $('#present-btn').addEventListener('click', () => { setPresent(true); playSound('click'); });
+function openHelp(id) { $('#' + id).classList.add('open'); playSound('click'); }
+$('#code-help').addEventListener('click', () => openHelp('code-help-modal'));
+$('#make-help').addEventListener('click', () => openHelp('make-help-modal'));
+$$('.help-modal').forEach((m) => m.addEventListener('click', (e) => { if (e.target === m || e.target.dataset.close === m.id) m.classList.remove('open'); }));
 $('#present-exit').addEventListener('click', () => setPresent(false));
 $('#newmap-btn').addEventListener('click', () => { if (getLevel()) { initLevel(); showToast('🗺️ 새 지도를 만들었어요!', 'info'); } });
 $$('.dir-btn').forEach((b) => b.addEventListener('click', () => addCommand(b.dataset.dir)));
