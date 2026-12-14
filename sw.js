@@ -1,5 +1,5 @@
-/* 햄버거 코딩 학교 v.81 — 서비스 워커: 앱·그림·글꼴을 미리 저장해 오프라인에서도 열림 */
-const CACHE = 'hamburger-school-v81-20261214';
+/* 햄버거 코딩 학교 v.82 — 서비스 워커: 앱·그림·글꼴을 미리 저장해 오프라인에서도 열림 */
+const CACHE = 'hamburger-school-v82-20261214';
 const PRECACHE = [
   './', './index.html', './manifest.webmanifest',
   './assets/app-icon-192.png',
@@ -26,6 +26,7 @@ const PRECACHE = [
   './assets/img/burger-15.png',
   './assets/img/certificate.jpg',
   './assets/img/cover.jpg',
+  './assets/img/cover-v82.jpg',
   './assets/img/ing-bun-bottom.png',
   './assets/img/ing-bun-top.png',
   './assets/img/ing-cheese.png',
