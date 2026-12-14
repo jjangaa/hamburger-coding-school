@@ -2,7 +2,10 @@
 <!--
   Copyright (c) Zzang_AA / Copyright (c) ON-Edu. All rights reserved.
   Made with: Claude Code · zzangaa-classroom-slides v.6.0 · 2026-12-14
-  File: 말랑말랑 햄버거 학교_v.86_링크미리보기_20261214.html
+  File: 말랑말랑 햄버거 학교_v.87_QR안내장그림_20261214.html
+  [v.87 업데이트 요약]
+  - 🔔 집중 벨: 불투명 전체 화면(웜 크림 + 오렌지 안쪽 테두리)
+  - 🖨️ QR 안내장(A4 세로) 맨 위에 링크 미리보기와 같은 햄버거 코딩 그림(코딩 판·화살표 길·버거·「햄버거 코딩 학교」)
   [v.86 업데이트 요약]
   - 🔗 링크 미리보기(Open Graph 1200×630): 코딩 판·화살표 길·재료·버거·「햄버거 코딩 학교」 그림(assets/img/og-hamburger-coding.png), 캐릭터 없음
   [v.85 업데이트 요약]
@@ -83,7 +86,7 @@
 <meta name="application-name" content="햄버거 코딩 학교">
 <meta name="apple-mobile-web-app-title" content="햄버거 코딩 학교">
 <meta name="mobile-web-app-capable" content="yes">
-<title>말랑말랑 햄버거 학교 (v.86)</title>
+<title>말랑말랑 햄버거 학교 (v.87)</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%233B82F6'/%3E%3Cstop offset='1' stop-color='%231E3A8A'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Cpath d='M12 30c0-10 9-16 20-16s20 6 20 16z' fill='%23F59E0B'/%3E%3Ccircle cx='24' cy='22' r='1.6' fill='%23FFF7ED'/%3E%3Ccircle cx='32' cy='19' r='1.6' fill='%23FFF7ED'/%3E%3Ccircle cx='40' cy='22' r='1.6' fill='%23FFF7ED'/%3E%3Cpath d='M10 33c4 3 7-1 11 1s7-2 11 0 7-2 11 0 6 1 11-1v3H10z' fill='%2322C55E'/%3E%3Crect x='11' y='36' width='42' height='7' rx='3.5' fill='%237C2D12'/%3E%3Cpath d='M12 45h40c0 4-4 6-8 6H20c-4 0-8-2-8-6z' fill='%23F59E0B'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <link rel="manifest" href="manifest.webmanifest">
@@ -706,8 +709,8 @@ body.edit-mode .edit-bar { display: flex; }
 .timer-win:not([data-size="mini"]) .tw-set input[type="checkbox"] { width: 1.1em; height: 1.1em; }
 
 /* 🔔 집중 벨 */
-.bell-overlay { background: rgba(15, 23, 42, .72); }
-.bell-card { width: 80vw; min-height: 76dvh; max-width: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2vh; border-width: 10px; border-radius: 32px; font-size: clamp(26px, min(4.3vw, 8vh), 84px); line-height: 1.3; word-break: keep-all; }
+.bell-overlay { background: #FFF7ED; box-shadow: inset 0 0 0 clamp(10px, 1.4vmin, 18px) #FF6B00; } /* v.87: 불투명 전체 화면 */
+.bell-card { width: 100vw; height: 100dvh; min-height: 0; max-width: none; background: transparent; border: none; border-radius: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2vh; border-width: 10px; border-radius: 32px; font-size: clamp(26px, min(4.3vw, 8vh), 84px); line-height: 1.3; word-break: keep-all; }
 .bell-card .bell-ico { font-size: clamp(64px, 22vh, 220px); margin-bottom: 0; }
 
 /* 🎲 랜덤 뽑기: 큰 추첨 창 */
@@ -887,10 +890,12 @@ body.code-present #present-exit { display: inline-flex; align-items: center; gap
   .ws-foot { display: flex; justify-content: space-between; align-items: center; gap: 4mm; font-size: 9pt; color: #64748B; }
   .ws-qr { display: flex; align-items: center; gap: 2mm; }
   .ws-qr img { width: 15mm; height: 15mm; }
-  .qr-page { width: 210mm; height: 297mm; padding: 18mm 18mm 14mm; align-items: center; justify-content: flex-start; gap: 7mm; text-align: center; }
+  .qr-page { width: 210mm; height: 297mm; padding: 14mm 16mm 10mm; align-items: center; justify-content: flex-start; gap: 5mm; text-align: center; }
+  .qr-page .banner { width: 178mm; height: auto; border-radius: 5mm; display: block; }
+  .qr-page .lead { font-family: var(--font-title); font-size: 17pt; color: #1D4ED8; }
   .qr-page h1 { font-family: var(--font-title); font-size: 30pt; color: #0F172A; line-height: 1.2; }
   .qr-page h1 small { display: block; font-family: var(--font-body); font-size: 14pt; color: #1D4ED8; margin-top: 2mm; }
-  .qr-page .big { width: 120mm; height: 120mm; border: 1mm solid #BFDBFE; border-radius: 6mm; padding: 4mm; }
+  .qr-page .big { width: 102mm; height: 102mm; border: 1mm solid #BFDBFE; border-radius: 6mm; padding: 3mm; }
   .qr-page .url { font-size: 15pt; color: #1D4ED8; background: #EFF6FF; border-radius: 3mm; padding: 2mm 6mm; }
   .qr-page ol { text-align: left; font-size: 14pt; color: #0F172A; line-height: 1.7; padding-left: 8mm; }
   .qr-page .foot { margin-top: auto; font-size: 9pt; color: #64748B; }
@@ -2802,7 +2807,7 @@ function twRender() {
   const m = Math.floor(tw.total / 60), s = tw.total % 60;
   $('#tw-sub').textContent = `설정 ${m ? m + '분' : ''}${s ? ' ' + s + '초' : ''}`;
   $('#tw-start').textContent = tw.running ? '⏸ 멈춤' : (r <= 0 ? '↺ 다시' : '▶ 시작');
-  document.title = tw.running ? `${fmt(r)} · 말랑말랑 햄버거 학교` : '말랑말랑 햄버거 학교 (v.86)';
+  document.title = tw.running ? `${fmt(r)} · 말랑말랑 햄버거 학교` : '말랑말랑 햄버거 학교 (v.87)';
 }
 function twTick() {
   const r = (tw.endAt - Date.now()) / 1000;
@@ -2909,7 +2914,8 @@ function closeQR() { $('#qr-modal').classList.remove('open'); }
 function printQR() {
   togglePrintMenu(false);
   $('#print-area').innerHTML = `<section class="print-page qr-page">
-      <h1>🍔 햄버거 코딩 학교<small>태블릿·컴퓨터에서 QR을 비추면 바로 열려요</small></h1>
+      <img class="banner" src="assets/img/og-hamburger-coding.png" alt="햄버거 코딩 학교">
+      <div class="lead">📱 태블릿·컴퓨터에서 QR을 비추면 바로 열려요</div>
       <img class="big" src="assets/qr-hamburger-school.svg" alt="">
       <div class="url">${APP_URL}</div>
       <ol><li>카메라 앱으로 QR을 비추고, 뜨는 주소를 눌러요.</li><li>Edge·Chrome: 주소창 오른쪽 <b>앱 설치</b> / 태블릿: <b>홈 화면에 추가</b></li><li>한 번 열어 두면 인터넷이 없어도 열려요.</li></ol>
