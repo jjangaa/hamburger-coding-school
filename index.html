@@ -2,7 +2,10 @@
 <!--
   Copyright (c) Zzang_AA / Copyright (c) ON-Edu. All rights reserved.
   Made with: Claude Code · zzangaa-classroom-slides v.6.0 · 2026-12-14
-  File: 말랑말랑 햄버거 학교_v.77_수료증·활동지_20261214.html
+  File: 말랑말랑 햄버거 학교_v.78_QR_20261214.html
+  [v.78 업데이트 요약]
+  - 📱 앱 주소 QR: 강사 바(B) 「📱 QR」로 큰 QR 창(태블릿 카메라로 비추면 바로 열림), 인쇄 메뉴(P)에 'QR 안내장 A4 1장'
+  - 코드 탐정 활동지 아래쪽에 작은 QR(집·태블릿에서 다시 해 보기), QR 그림 파일 assets/qr-hamburger-school.svg·.png (슬라이드용)
   [v.77 업데이트 요약]
   - 🖨️ 1등 모둠 수료증 A4 가로 인쇄(모둠 이름·날짜·강사 이름을 수료증에 얹음, 동점이면 모둠마다 한 장) — 시상식 1등 발표 뒤·점수판·인쇄 메뉴(P)
   - 🖨️ 코드 탐정 A4 세로 활동지(도착 맞히기·오류 고치기 문제 4개, 모둠·이름 칸, 답 칸, 마지막 장 강사용 정답표) — 코드 탐정 화면·인쇄 메뉴(P), 새싹/도전 난이도·반복 블록 설정 반영
@@ -40,7 +43,7 @@
 <meta name="application-name" content="햄버거 코딩 학교">
 <meta name="apple-mobile-web-app-title" content="햄버거 코딩 학교">
 <meta name="mobile-web-app-capable" content="yes">
-<title>말랑말랑 햄버거 학교 (v.77)</title>
+<title>말랑말랑 햄버거 학교 (v.78)</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%233B82F6'/%3E%3Cstop offset='1' stop-color='%231E3A8A'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Cpath d='M12 30c0-10 9-16 20-16s20 6 20 16z' fill='%23F59E0B'/%3E%3Ccircle cx='24' cy='22' r='1.6' fill='%23FFF7ED'/%3E%3Ccircle cx='32' cy='19' r='1.6' fill='%23FFF7ED'/%3E%3Ccircle cx='40' cy='22' r='1.6' fill='%23FFF7ED'/%3E%3Cpath d='M10 33c4 3 7-1 11 1s7-2 11 0 7-2 11 0 6 1 11-1v3H10z' fill='%2322C55E'/%3E%3Crect x='11' y='36' width='42' height='7' rx='3.5' fill='%237C2D12'/%3E%3Cpath d='M12 45h40c0 4-4 6-8 6H20c-4 0-8-2-8-6z' fill='%23F59E0B'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <link rel="manifest" href="manifest.webmanifest">
@@ -571,6 +574,15 @@ body.edit-mode .edit-bar { display: flex; }
 .tm-chip.given { background: var(--ok-bg); color: #047857; border-color: #A7F3D0; }
 .pz-result .tm-chips { justify-content: flex-start; margin-top: 6px; }
 
+/* 📱 QR 창 */
+#qr-modal { z-index: 86; }
+.qr-card { background: #FFFFFF; border-radius: 20px; padding: clamp(14px, 3vh, 32px) clamp(18px, 3vw, 44px); display: flex; align-items: center; gap: clamp(16px, 3vw, 48px); max-width: 94vw; max-height: 94dvh; box-shadow: 0 20px 50px rgba(15,23,42,.35); }
+.qr-card img { width: min(62dvh, 44vw); height: auto; aspect-ratio: 1; image-rendering: pixelated; border: 3px solid #DBEAFE; border-radius: 14px; }
+.qr-side { display: flex; flex-direction: column; gap: clamp(8px, 2vh, 18px); max-width: 36vw; }
+.qr-side h2 { font-family: var(--font-title); font-size: var(--fs-h); color: var(--text-title); line-height: 1.2; }
+.qr-url { font-size: var(--fs-ui-l); color: var(--primary-strong); word-break: break-all; background: #EFF6FF; border-radius: 10px; padding: .4em .7em; }
+.qr-side ol { font-size: var(--fs-s); color: var(--text-body); line-height: 1.5; padding-left: 1.3em; word-break: keep-all; }
+.qr-side button { align-self: flex-start; font-size: var(--fs-ui-l); padding: .45em 1.2em; border-radius: 10px; border: 2px solid var(--border-subtle); background: #FFFFFF; }
 /* 시상식 */
 #award-modal { background: #FFF7ED; padding: 0; }
 .award-stage { width: 100vw; height: 100dvh; display: flex; flex-direction: column; align-items: center; padding: clamp(14px, 3vh, 36px) 4vw; gap: clamp(8px, 2vh, 20px); cursor: pointer; }
@@ -669,7 +681,16 @@ body.edit-mode .edit-bar { display: flex; }
   .ws-chips { display: flex; gap: 2mm; flex-wrap: wrap; font-size: 10.5pt; }
   .ws-chips span { border: 0.4mm solid #FDA4AF; background: #FFF1F2; color: #9F1239; border-radius: 3mm; padding: 0.4mm 2.4mm; }
   .ws-tip { font-size: 9.5pt; color: #5B21B6; }
-  .ws-foot { display: flex; justify-content: space-between; font-size: 9pt; color: #64748B; }
+  .ws-foot { display: flex; justify-content: space-between; align-items: center; gap: 4mm; font-size: 9pt; color: #64748B; }
+  .ws-qr { display: flex; align-items: center; gap: 2mm; }
+  .ws-qr img { width: 15mm; height: 15mm; }
+  .qr-page { width: 210mm; height: 297mm; padding: 18mm 18mm 14mm; align-items: center; justify-content: flex-start; gap: 7mm; text-align: center; }
+  .qr-page h1 { font-family: var(--font-title); font-size: 30pt; color: #0F172A; line-height: 1.2; }
+  .qr-page h1 small { display: block; font-family: var(--font-body); font-size: 14pt; color: #1D4ED8; margin-top: 2mm; }
+  .qr-page .big { width: 120mm; height: 120mm; border: 1mm solid #BFDBFE; border-radius: 6mm; padding: 4mm; }
+  .qr-page .url { font-size: 15pt; color: #1D4ED8; background: #EFF6FF; border-radius: 3mm; padding: 2mm 6mm; }
+  .qr-page ol { text-align: left; font-size: 14pt; color: #0F172A; line-height: 1.7; padding-left: 8mm; }
+  .qr-page .foot { margin-top: auto; font-size: 9pt; color: #64748B; }
   .ws-key { flex: 1; display: flex; flex-direction: column; gap: 3mm; }
   .ws-key .row { border: 0.5mm solid #CBD5E1; border-radius: 3mm; padding: 3mm 4mm; display: flex; flex-direction: column; gap: 2mm; font-size: 11.5pt; color: #0F172A; }
   .ws-key .row b { font-family: var(--font-title); color: #5B21B6; font-size: 13pt; }
@@ -949,6 +970,18 @@ body.edit-mode .edit-bar { display: flex; }
     </div>
   </div>
 </div>
+<!-- 📱 앱 주소 QR -->
+<div id="qr-modal" class="modal" role="dialog" aria-modal="true" aria-label="앱 주소 QR">
+  <div class="qr-card">
+    <img src="assets/qr-hamburger-school.svg" alt="햄버거 코딩 학교 주소 QR 코드" draggable="false">
+    <div class="qr-side">
+      <h2>📱 태블릿으로<br>함께 열어요!</h2>
+      <div class="qr-url">https://jjangaa.github.io/hamburger-coding-school/</div>
+      <ol><li>카메라 앱으로 QR을 비춰요</li><li>뜨는 주소를 눌러 열어요</li><li>'홈 화면에 추가'를 하면 앱처럼 써요</li></ol>
+      <button type="button" id="qr-close">닫기</button>
+    </div>
+  </div>
+</div>
 <!-- 시상식 -->
 <div id="award-modal" class="modal" role="dialog" aria-modal="true">
   <div class="award-stage" id="award-stage">
@@ -987,6 +1020,7 @@ body.edit-mode .edit-bar { display: flex; }
   <button type="button" class="cb-btn" id="btn-notes">📝 대본</button>
   <button type="button" class="cb-btn" id="cb-menu">🗺️ 모험 목록</button>
   <button type="button" class="cb-btn" id="cb-print">🖨️ 인쇄</button>
+  <button type="button" class="cb-btn" id="cb-qr">📱 QR</button>
   <button type="button" class="cb-btn" id="cb-edit">✏️ 편집</button>
   <button type="button" class="cb-btn" id="cb-sound">🔊 효과음 켬</button>
   <button type="button" class="cb-btn" id="cb-full">⛶ 전체화면</button>
@@ -1042,6 +1076,7 @@ body.edit-mode .edit-bar { display: flex; }
   <button type="button" data-print="cert">🏅 1등 모둠 수료증 (A4 가로)</button>
   <button type="button" data-print="ws-arrive">📍 코드 탐정 활동지 — 도착 맞히기 (A4 세로 2장 + 정답)</button>
   <button type="button" data-print="ws-debug">🐞 코드 탐정 활동지 — 오류 고치기 (A4 세로 2장 + 정답)</button>
+  <button type="button" data-print="qr">📱 앱 주소 QR 안내장 (A4 세로 1장)</button>
   <p>인쇄 창에서 'PDF로 저장'도 고를 수 있어요 · 배경 그래픽 켜기</p>
 </div>
 <div class="edit-bar" id="edit-bar">✏️ 편집 중 — 점선 글을 눌러 고치세요 <button type="button" id="edit-reset">↺ 원래대로</button><button type="button" id="edit-done">✓ 편집 끝내기</button></div>
@@ -2373,7 +2408,7 @@ function twRender() {
   const m = Math.floor(tw.total / 60), s = tw.total % 60;
   $('#tw-sub').textContent = `설정 ${m ? m + '분' : ''}${s ? ' ' + s + '초' : ''}`;
   $('#tw-start').textContent = tw.running ? '⏸ 멈춤' : (r <= 0 ? '↺ 다시' : '▶ 시작');
-  document.title = tw.running ? `${fmt(r)} · 말랑말랑 햄버거 학교` : '말랑말랑 햄버거 학교 (v.77)';
+  document.title = tw.running ? `${fmt(r)} · 말랑말랑 햄버거 학교` : '말랑말랑 햄버거 학교 (v.78)';
 }
 function twTick() {
   const r = (tw.endAt - Date.now()) / 1000;
@@ -2475,6 +2510,20 @@ function clearPrintMode() {
   const st = $('#print-portrait-style'); if (st) st.remove();
   document.documentElement.classList.remove('print-portrait'); document.body.classList.remove('print-portrait');
 }
+const APP_URL = 'https://jjangaa.github.io/hamburger-coding-school/';
+function openQR() { closeAllOverlays(); togglePrintMenu(false); $('#qr-modal').classList.add('open'); playSound('click'); }
+function closeQR() { $('#qr-modal').classList.remove('open'); }
+function printQR() {
+  togglePrintMenu(false);
+  $('#print-area').innerHTML = `<section class="print-page qr-page">
+      <h1>🍔 햄버거 코딩 학교<small>태블릿·컴퓨터에서 QR을 비추면 바로 열려요</small></h1>
+      <img class="big" src="assets/qr-hamburger-school.svg" alt="">
+      <div class="url">${APP_URL}</div>
+      <ol><li>카메라 앱으로 QR을 비추고, 뜨는 주소를 눌러요.</li><li>Edge·Chrome: 주소창 오른쪽 <b>앱 설치</b> / 태블릿: <b>홈 화면에 추가</b></li><li>한 번 열어 두면 인터넷이 없어도 열려요.</li></ol>
+      <div class="foot">말랑말랑 햄버거 학교 · Copyright (c) Zzang_AA · ON-Edu</div>
+    </section>`;
+  runPrint('햄버거학교_QR안내장', true);
+}
 const todayKo = () => { const d = new Date(); return `${d.getFullYear()}년 ${d.getMonth() + 1}월 ${d.getDate()}일`; };
 
 /* 🏅 1등 모둠 수료증 (A4 가로, 동점이면 모둠마다 한 장) */
@@ -2549,7 +2598,7 @@ function printWorksheet(game) {
   const list = Array.from({ length: N }, () => genPuzzle(game, hard, loop));
   const gname = game === 'arrive' ? '📍 어디에 도착할까?' : '🐞 오류를 고쳐라';
   const head = (sub) => `<div class="ws-head"><h1>🕵️ 코드 탐정 활동지 — ${gname}<small>${sub}</small></h1><div class="ws-who"><span>모둠</span><span>이름</span></div></div>`;
-  const foot = (p) => `<div class="ws-foot"><span>말랑말랑 햄버거 학교 · ${hard ? '🚀 도전' : '🐣 새싹'}${game === 'arrive' && loop ? ' · 🔁 반복 블록' : ''}</span><span>${p} · Copyright (c) Zzang_AA · ON-Edu</span></div>`;
+  const foot = (p) => `<div class="ws-foot"><span class="ws-qr"><img src="assets/qr-hamburger-school.svg" alt=""><span>📱 QR로 열어 화면에서도<br>코드 탐정을 해 봐요!</span></span><span>말랑말랑 햄버거 학교 · ${hard ? '🚀 도전' : '🐣 새싹'}${game === 'arrive' && loop ? ' · 🔁 반복 블록' : ''}</span><span>${p} · Copyright (c) Zzang_AA · ON-Edu</span></div>`;
   let h = '';
   for (let pg = 0; pg < N / 2; pg++) {
     h += `<section class="print-page ws-page">${head(game === 'arrive' ? '코드를 한 칸씩 따라가 도착할 버거를 맞혀요' : '코드를 따라가 보고 틀린 곳을 찾아 고쳐요')}
@@ -2603,6 +2652,7 @@ function setDifficulty(d) {
 }
 function closeAllOverlays() {
   if (isBellOpen()) { hideBell(); return; }
+  if ($('#qr-modal').classList.contains('open')) { closeQR(); return; }
   if ($('#award-modal').classList.contains('open')) { closeAward(); return; }
   if ($('#team-modal').classList.contains('open')) { closeTeams(); return; }
   if ($('#pz-picker').classList.contains('open')) { closePicker(); return; }
@@ -2739,11 +2789,15 @@ $$('[data-print]').forEach((b) => b.addEventListener('click', () => {
   if (k === 'cert') printCertificate();
   else if (k === 'ws-arrive') printWorksheet('arrive');
   else if (k === 'ws-debug') printWorksheet('debug');
+  else if (k === 'qr') printQR();
   else printCards(k);
 }));
 $('#pz-loop').addEventListener('click', toggleLoopEasy);
 $('#pz-ws').addEventListener('click', () => printWorksheet(pz.game));
 $('#cert-print-team').addEventListener('click', printCertificate);
+$('#cb-qr').addEventListener('click', openQR);
+$('#qr-close').addEventListener('click', closeQR);
+$('#qr-modal').addEventListener('click', (e) => { if (e.target.id === 'qr-modal') closeQR(); });
 $('#edit-done').addEventListener('click', () => setEditMode(false));
 $('#edit-reset').addEventListener('click', () => { if (confirm('고친 글과 대본을 모두 처음 상태로 되돌릴까요?')) { store.set('edits', {}); store.set('notes', {}); location.reload(); } });
 $('#teacher-edit').addEventListener('click', editTeacher);
