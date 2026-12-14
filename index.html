@@ -2,7 +2,11 @@
 <!--
   Copyright (c) Zzang_AA / Copyright (c) ON-Edu. All rights reserved.
   Made with: Claude Code · zzangaa-classroom-slides v.6.0 · 2026-12-14
-  File: 말랑말랑 햄버거 학교_v.78_QR_20261214.html
+  File: 말랑말랑 햄버거 학교_v.79_이름표_20261214.html
+  [v.79 업데이트 요약]
+  - 🏷️ 버거 이름표: 코드 탐정 판의 버거에 마우스를 올리거나(태블릿은 손가락으로 누르면) 이름과 자리(위에서 ○번째 줄 · 왼쪽에서 ○번째 칸)를 말풍선으로 알려 줌
+  - 🏷️ 이름 보기 단추(코드 탐정 판 위, 기억됨): 켜면 판의 모든 버거 아래에 이름이 늘 보임 — 처음엔 켜져 있음
+  - 코딩 학교 판의 재료에도 같은 말풍선(○번 재료 이름 · 자리), 코드 탐정 활동지에 'A·B·C 버거 이름' 표
   [v.78 업데이트 요약]
   - 📱 앱 주소 QR: 강사 바(B) 「📱 QR」로 큰 QR 창(태블릿 카메라로 비추면 바로 열림), 인쇄 메뉴(P)에 'QR 안내장 A4 1장'
   - 코드 탐정 활동지 아래쪽에 작은 QR(집·태블릿에서 다시 해 보기), QR 그림 파일 assets/qr-hamburger-school.svg·.png (슬라이드용)
@@ -43,7 +47,7 @@
 <meta name="application-name" content="햄버거 코딩 학교">
 <meta name="apple-mobile-web-app-title" content="햄버거 코딩 학교">
 <meta name="mobile-web-app-capable" content="yes">
-<title>말랑말랑 햄버거 학교 (v.78)</title>
+<title>말랑말랑 햄버거 학교 (v.79)</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%233B82F6'/%3E%3Cstop offset='1' stop-color='%231E3A8A'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Cpath d='M12 30c0-10 9-16 20-16s20 6 20 16z' fill='%23F59E0B'/%3E%3Ccircle cx='24' cy='22' r='1.6' fill='%23FFF7ED'/%3E%3Ccircle cx='32' cy='19' r='1.6' fill='%23FFF7ED'/%3E%3Ccircle cx='40' cy='22' r='1.6' fill='%23FFF7ED'/%3E%3Cpath d='M10 33c4 3 7-1 11 1s7-2 11 0 7-2 11 0 6 1 11-1v3H10z' fill='%2322C55E'/%3E%3Crect x='11' y='36' width='42' height='7' rx='3.5' fill='%237C2D12'/%3E%3Cpath d='M12 45h40c0 4-4 6-8 6H20c-4 0-8-2-8-6z' fill='%23F59E0B'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <link rel="manifest" href="manifest.webmanifest">
@@ -479,6 +483,15 @@ body.edit-mode .edit-bar { display: flex; }
 .pz-burger img { width: 80%; height: 80%; object-fit: contain; filter: drop-shadow(0 3px 4px rgba(15,23,42,.18)); }
 .pz-burger .tag { position: absolute; top: 4%; left: 5%; min-width: 1.6em; height: 1.6em; border-radius: 7px; display: grid; place-items: center; background: #6D28D9; color: #FFFFFF; font-family: var(--font-title); font-size: clamp(10px, 3cqh, 26px); }
 #view-puzzle[data-game="arrive"] .pz-burger:hover { background: rgba(109,40,217,.08); }
+.pz-burger .pz-name { position: absolute; left: 3%; right: 3%; bottom: 3%; display: none; padding: .15em .3em; border-radius: 6px; background: rgba(255,255,255,.92); color: #3B0764; font-family: var(--font-body); font-size: clamp(9px, 1.9cqh, 17px); line-height: 1.15; text-align: center; word-break: keep-all; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; box-shadow: 0 1px 3px rgba(15,23,42,.15); pointer-events: none; }
+#view-puzzle:not(.show-names) .pz-burger .pz-name { display: none; }
+#view-puzzle.show-names .pz-burger img { height: 66%; transform: translateY(-14%); }
+.pz-name-btn.on { background: #7C3AED; border-color: #7C3AED; color: #FFFFFF; }
+#hover-tip { position: fixed; z-index: 95; left: 0; top: 0; max-width: min(360px, 80vw); padding: .45em .8em; border-radius: 12px; background: #1E1B4B; color: #FFFFFF; font-family: var(--font-body); font-size: var(--fs-ui-l); line-height: 1.35; text-align: center; box-shadow: 0 8px 22px rgba(15,23,42,.3); pointer-events: none; opacity: 0; transform: translateY(4px); transition: opacity .12s, transform .12s; word-break: keep-all; }
+#hover-tip.on { opacity: 1; transform: none; }
+#hover-tip small { display: block; font-size: .78em; color: #C7D2FE; }
+#hover-tip::after { content: ''; position: absolute; left: var(--ax, 50%); bottom: -7px; margin-left: -7px; border: 7px solid transparent; border-bottom: 0; border-top-color: #1E1B4B; }
+#hover-tip.below::after { bottom: auto; top: -7px; border: 7px solid transparent; border-top: 0; border-bottom-color: #1E1B4B; }
 .pz-burger.picked { box-shadow: inset 0 0 0 5px #F59E0B; background: #FFFBEB; }
 .pz-burger.right { box-shadow: inset 0 0 0 5px var(--ok-tx); background: var(--ok-bg); }
 .pz-burger.wrong { box-shadow: inset 0 0 0 5px var(--bad-tx); background: var(--bad-bg); }
@@ -681,6 +694,8 @@ body.edit-mode .edit-bar { display: flex; }
   .ws-chips { display: flex; gap: 2mm; flex-wrap: wrap; font-size: 10.5pt; }
   .ws-chips span { border: 0.4mm solid #FDA4AF; background: #FFF1F2; color: #9F1239; border-radius: 3mm; padding: 0.4mm 2.4mm; }
   .ws-tip { font-size: 9.5pt; color: #5B21B6; }
+  .ws-legend { display: flex; flex-direction: column; gap: 0.8mm; font-size: 10pt; color: #0F172A; border: 0.4mm solid #DDD6FE; background: #FAF5FF; border-radius: 2mm; padding: 1.6mm 2.4mm; }
+  .ws-legend b { display: inline-block; min-width: 5mm; text-align: center; color: #FFFFFF; background: #6D28D9; border-radius: 1mm; margin-right: 1.6mm; }
   .ws-foot { display: flex; justify-content: space-between; align-items: center; gap: 4mm; font-size: 9pt; color: #64748B; }
   .ws-qr { display: flex; align-items: center; gap: 2mm; }
   .ws-qr img { width: 15mm; height: 15mm; }
@@ -867,7 +882,7 @@ body.edit-mode .edit-bar { display: flex; }
             <button type="button" class="pz-tab active" data-pz="arrive">📍 어디에 도착할까?</button>
             <button type="button" class="pz-tab" data-pz="debug">🐞 오류를 고쳐라</button>
           </div>
-          <span class="pz-title-tools"><button type="button" class="pz-ws-btn" id="pz-ws" title="지금 게임 문제 4개를 A4 활동지로 인쇄">🖨️ 활동지</button><span class="pz-score" id="pz-score">⭐ 0 / 0</span></span>
+          <span class="pz-title-tools"><button type="button" class="pz-ws-btn pz-name-btn" id="pz-names" aria-pressed="true" title="판의 버거 아래에 이름 늘 보이기">🏷️ 이름</button><button type="button" class="pz-ws-btn" id="pz-ws" title="지금 게임 문제 4개를 A4 활동지로 인쇄">🖨️ 활동지</button><span class="pz-score" id="pz-score">⭐ 0 / 0</span></span>
         </div>
         <div class="pz-board-wrap">
           <div class="pz-frame"><div class="pz-inner">
@@ -1083,6 +1098,7 @@ body.edit-mode .edit-bar { display: flex; }
 <div class="blackout" id="blackout"></div>
 <div id="toast"></div>
 <div id="print-area"></div>
+<div id="hover-tip" role="tooltip"></div>
 
 <script>
 'use strict';
@@ -1385,7 +1401,7 @@ function refreshBoard(anim = true) { updateGridIngredients(); renderCodingTarget
 
 function updateGridIngredients() {
   const level = getLevel(); if (!level) return;
-  $$('#grid-container .grid-cell').forEach((c) => { c.innerHTML = ''; c.classList.remove('cell-goal'); });
+  $$('#grid-container .grid-cell').forEach((c) => { c.innerHTML = ''; c.classList.remove('cell-goal'); delete c.dataset.tip; delete c.dataset.tipSub; });
   level.target.forEach((id, idx) => {
     if (idx < collected.length) return;
     const pos = ingredientPositions[idx]; if (!pos) return;
@@ -1396,6 +1412,7 @@ function updateGridIngredients() {
     img.className = 'ing-item' + (isCur && !isRunning ? ' current-target-ing' : '');
     cell.appendChild(img);
     if (difficulty === 'easy') { const n = document.createElement('span'); n.className = 'ing-no'; n.textContent = idx + 1; cell.appendChild(n); }
+    cell.dataset.tip = `${idx + 1}번 · ${ingredientsData[id].name}`; cell.dataset.tipSub = placeWords(pos.c, pos.r);
     if (isCur && !isRunning) cell.classList.add('cell-goal');
   });
 }
@@ -1721,6 +1738,7 @@ const pzHard = () => difficulty === 'hard';
 const pzRand = (n) => Math.floor(Math.random() * n);
 function pzShuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = pzRand(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 const pzSame = (a, b) => a.x === b.x && a.y === b.y;
+const placeWords = (x, y) => `위에서 ${y + 1}번째 줄 · 왼쪽에서 ${x + 1}번째 칸`;
 
 /* 같은 칸을 두 번 밟지 않는 길 (같은 방향으로 이어지는 쪽을 조금 더 자주 → 읽기 쉬운 길) */
 function pzWalk(cols, rows, start, len, straight = 0.45) {
@@ -1758,6 +1776,42 @@ function renderPuzzleTabs() {
   $$('.pz-tab').forEach((b) => b.classList.toggle('active', b.dataset.pz === pz.game));
   $('#view-puzzle').dataset.game = pz.game;
 }
+
+/* 🏷️ 버거 이름표: 이름 늘 보이기(기억됨) + 마우스 올림·손가락 누름 말풍선 */
+const nameModeOn = () => store.get('pzNames', true) !== false;
+function applyNameMode() {
+  const on = nameModeOn(), b = $('#pz-names');
+  $('#view-puzzle').classList.toggle('show-names', on);
+  if (b) { b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.textContent = on ? '🏷️ 이름 켜짐' : '🏷️ 이름'; }
+}
+function toggleNameMode() {
+  store.set('pzNames', !nameModeOn()); applyNameMode(); playSound('click');
+  showToast(nameModeOn() ? '🏷️ 버거 아래에 이름이 보여요' : '🏷️ 이름 숨김: 버거에 마우스를 올리거나 눌러 보세요', 'info');
+}
+const tip = { el: null, timer: 0 };
+function showTip(el) {
+  const t = $('#hover-tip'); if (!t || !el.dataset.tip) return;
+  clearTimeout(tip.timer); tip.el = el;
+  t.innerHTML = `${esc(el.dataset.tip)}${el.dataset.tipSub ? `<small>${esc(el.dataset.tipSub)}</small>` : ''}`;
+  t.classList.add('on');
+  const r = el.getBoundingClientRect(), w = t.offsetWidth, h = t.offsetHeight;
+  let x = r.left + r.width / 2 - w / 2; x = Math.max(8, Math.min(innerWidth - w - 8, x));
+  let y = r.top - h - 10, below = false;
+  if (y < 8) { y = r.bottom + 10; below = true; }
+  t.classList.toggle('below', below);
+  t.style.left = x + 'px'; t.style.top = y + 'px';
+  t.style.setProperty('--ax', Math.max(14, Math.min(w - 14, r.left + r.width / 2 - x)) + 'px');
+}
+function hideTip(el) { if (el && tip.el !== el) return; const t = $('#hover-tip'); if (t) t.classList.remove('on'); tip.el = null; }
+document.addEventListener('pointerover', (e) => { if (e.pointerType === 'touch') return; const el = e.target.closest('[data-tip]'); if (el) showTip(el); });
+document.addEventListener('pointerout', (e) => { if (e.pointerType === 'touch') return; const el = e.target.closest('[data-tip]'); if (el && !el.contains(e.relatedTarget)) hideTip(el); });
+document.addEventListener('pointerdown', (e) => {
+  const el = e.target.closest('[data-tip]');
+  if (e.pointerType === 'touch' && el) { showTip(el); clearTimeout(tip.timer); tip.timer = setTimeout(() => hideTip(el), 2200); }
+  else if (!el) hideTip();
+});
+window.addEventListener('scroll', () => hideTip(), true);
+window.addEventListener('resize', () => hideTip());
 
 /* 🔁 반복 블록: 도전은 늘 켜짐, 새싹은 선생님이 켜고 끔 (기억됨) */
 const pzLoopOn = () => pzHard() || !!store.get('pzLoopEasy', false);
@@ -1858,6 +1912,7 @@ function pzDot(t, n) {
 function renderPuzzle() {
   const hard = pzHard();
   $('#pz-level').textContent = `${hard ? '🚀 도전' : '🐣 새싹'} · ${pz.cols}×${pz.rows}`;
+  applyNameMode();
   const lt = $('#pz-loop'), lon = pzLoopOn();
   lt.classList.toggle('on', lon); lt.disabled = hard; lt.setAttribute('aria-pressed', lon ? 'true' : 'false');
   lt.textContent = hard ? '🔁 반복 켜짐(도전)' : lon ? '🔁 반복 켜짐' : '🔁 반복 끔';
@@ -1871,8 +1926,8 @@ function renderPuzzle() {
     if (bi >= 0) {
       const b = pz.burgers[bi];
       h += pz.game === 'arrive'
-        ? `<button type="button" class="pz-burger" data-bi="${bi}" aria-label="${PZ_LETTERS[bi]} 버거"><img src="${b.img}" alt="" draggable="false"><b class="tag">${PZ_LETTERS[bi]}</b></button>`
-        : `<div class="pz-burger goal" data-bi="${bi}"><img src="${b.img}" alt="" draggable="false"></div>`;
+        ? `<button type="button" class="pz-burger" data-bi="${bi}" aria-label="${PZ_LETTERS[bi]} ${esc(b.name)}" data-tip="${PZ_LETTERS[bi]} · ${esc(b.name)}" data-tip-sub="${placeWords(x, y)}"><img src="${b.img}" alt="" draggable="false"><b class="tag">${PZ_LETTERS[bi]}</b><span class="pz-name">${esc(b.name)}</span></button>`
+        : `<div class="pz-burger goal" data-bi="${bi}" data-tip="🎯 ${esc(b.name)}" data-tip-sub="${placeWords(x, y)}"><img src="${b.img}" alt="" draggable="false"><span class="pz-name">${esc(b.name)}</span></div>`;
     }
     h += '</div>';
   }
@@ -2408,7 +2463,7 @@ function twRender() {
   const m = Math.floor(tw.total / 60), s = tw.total % 60;
   $('#tw-sub').textContent = `설정 ${m ? m + '분' : ''}${s ? ' ' + s + '초' : ''}`;
   $('#tw-start').textContent = tw.running ? '⏸ 멈춤' : (r <= 0 ? '↺ 다시' : '▶ 시작');
-  document.title = tw.running ? `${fmt(r)} · 말랑말랑 햄버거 학교` : '말랑말랑 햄버거 학교 (v.78)';
+  document.title = tw.running ? `${fmt(r)} · 말랑말랑 햄버거 학교` : '말랑말랑 햄버거 학교 (v.79)';
 }
 function twTick() {
   const r = (tw.endAt - Date.now()) / 1000;
@@ -2579,6 +2634,7 @@ function wsQuestionHTML(P, no) {
           ${P.groups ? '<div class="ws-tip">🔁 점선 상자는 반복 블록! 상자 안 화살표를 ×숫자만큼 되풀이해요.</div>' : ''}
           <div class="ws-lbl">✏️ 판 위에 연필로 길을 그려 보세요.</div>
           <div class="ws-ans">도착하는 버거에 ○ 하세요: ${P.burgers.map((_, i) => `<span class="opt">${PZ_LETTERS[i]}</span>`).join('')}</div>
+          <div class="ws-legend">${P.burgers.map((b, i) => `<span><b>${PZ_LETTERS[i]}</b>${esc(b.name)}</span>`).join('')}</div>
         </div></div></div>`;
   const chips = [P.bugs ? `🐞 틀린 화살표 ${P.bugs}개` : '', P.extras ? `🗑 필요 없는 화살표 ${P.extras}개` : '', P.missing ? `➕ 빠진 화살표 ${P.missing}개` : ''].filter(Boolean);
   return `<div class="ws-q">
@@ -2794,6 +2850,7 @@ $$('[data-print]').forEach((b) => b.addEventListener('click', () => {
 }));
 $('#pz-loop').addEventListener('click', toggleLoopEasy);
 $('#pz-ws').addEventListener('click', () => printWorksheet(pz.game));
+$('#pz-names').addEventListener('click', toggleNameMode);
 $('#cert-print-team').addEventListener('click', printCertificate);
 $('#cb-qr').addEventListener('click', openQR);
 $('#qr-close').addEventListener('click', closeQR);
