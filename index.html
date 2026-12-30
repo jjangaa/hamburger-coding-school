@@ -1,8 +1,11 @@
 <!DOCTYPE html>
 <!--
-  Copyright (c) Zzang_AA / Copyright (c) ON-Edu. All rights reserved.
+  Copyright (c) Zzang_AA. All rights reserved.
   Made with: Claude Code · zzangaa-classroom-slides v.6.0 · 2026-12-14
-  File: 말랑말랑 햄버거 학교_v.87_QR안내장그림_20261214.html
+  File: 말랑말랑 햄버거 학교_v.88_벨음량_20261230.html
+  [v.88 업데이트 요약]
+  - 🔉 강사 바 「벨 보통」 단추: 누를 때마다 작게→보통→크게→아주 크게, 견본 소리가 나고 기기에 기억
+  - 저작권 문구 통일(화면·인쇄물)
   [v.87 업데이트 요약]
   - 🔔 집중 벨: 불투명 전체 화면(웜 크림 + 오렌지 안쪽 테두리)
   - 🖨️ QR 안내장(A4 세로) 맨 위에 링크 미리보기와 같은 햄버거 코딩 그림(코딩 판·화살표 길·버거·「햄버거 코딩 학교」)
@@ -86,7 +89,7 @@
 <meta name="application-name" content="햄버거 코딩 학교">
 <meta name="apple-mobile-web-app-title" content="햄버거 코딩 학교">
 <meta name="mobile-web-app-capable" content="yes">
-<title>말랑말랑 햄버거 학교 (v.87)</title>
+<title>말랑말랑 햄버거 학교 (v.88)</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%233B82F6'/%3E%3Cstop offset='1' stop-color='%231E3A8A'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Cpath d='M12 30c0-10 9-16 20-16s20 6 20 16z' fill='%23F59E0B'/%3E%3Ccircle cx='24' cy='22' r='1.6' fill='%23FFF7ED'/%3E%3Ccircle cx='32' cy='19' r='1.6' fill='%23FFF7ED'/%3E%3Ccircle cx='40' cy='22' r='1.6' fill='%23FFF7ED'/%3E%3Cpath d='M10 33c4 3 7-1 11 1s7-2 11 0 7-2 11 0 6 1 11-1v3H10z' fill='%2322C55E'/%3E%3Crect x='11' y='36' width='42' height='7' rx='3.5' fill='%237C2D12'/%3E%3Cpath d='M12 45h40c0 4-4 6-8 6H20c-4 0-8-2-8-6z' fill='%23F59E0B'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <link rel="manifest" href="manifest.webmanifest">
@@ -1138,7 +1141,7 @@ body.code-present #present-exit { display: inline-flex; align-items: center; gap
 
 <div id="pz-picker" role="dialog" aria-label="화살표 고르기"></div>
 <button type="button" class="header-peek" id="header-peek">▼ 메뉴</button>
-<div class="brand-footer">Copyright (c) Zzang_AA · ON-Edu. All rights reserved.</div>
+<div class="brand-footer">Copyright (c) Zzang_AA. All rights reserved.</div>
 
 <!-- 이야기 -->
 <div id="story-modal" class="modal" role="dialog" aria-modal="true">
@@ -1293,6 +1296,7 @@ body.code-present #present-exit { display: inline-flex; align-items: center; gap
 <div class="controls-bar" id="controls-bar" aria-label="강사 도구">
   <button type="button" class="cb-btn" id="cb-home">🏠 처음</button>
   <button type="button" class="cb-btn bell" id="cb-bell">🔔 집중 벨</button>
+  <button type="button" class="cb-btn" id="cb-bellvol" title="집중 벨 음량 — 누를 때마다 작게 → 보통 → 크게 → 아주 크게로 바뀌고 견본 소리가 나요">🔉 벨 보통</button>
   <button type="button" class="cb-btn" id="cb-timer">⏱️ 타이머</button>
   <button type="button" class="cb-btn" id="cb-random">🎲 랜덤 뽑기</button>
   <button type="button" class="cb-btn" id="btn-notes">📝 대본</button>
@@ -2763,11 +2767,30 @@ const isBellOpen = () => $('#bell-overlay').classList.contains('show');
 /* 집중 벨 소리: C5-E5-G5-C6 크리스탈 차임 2번(약 2.6초), 기음+2배음, 압축기로 크게 */
 const FOCUS_BELL = { durationMs: 4000, volume: 0.8, rounds: 2, gap: 0.14, roundGap: 1.0 };
 let bellBus = null;
+/* 벨 음량 4단계 (v.88): drive = 압축기 앞, out = 압축기 뒤, limit = 찢어짐 방지 */
+const BELL_LEVELS = [
+  { name: '작게', icon: '🔈', drive: 0.8, out: 0.5 },
+  { name: '보통', icon: '🔉', drive: FOCUS_BELL.volume, out: 1 },
+  { name: '크게', icon: '🔊', drive: 1.6, out: 1, limit: true },
+  { name: '아주 크게', icon: '📢', drive: 3.2, out: 1, limit: true },
+];
+let bellLevel = store.get('bellLevel', 1); if (!BELL_LEVELS[bellLevel]) bellLevel = 1;
+function bellLimiter(ctx) {
+  const w = ctx.createWaveShaper(), n = 4097, a = new Float32Array(n);
+  for (let i = 0; i < n; i++) a[i] = 0.95 * Math.tanh((i / (n - 1) * 2 - 1) * 1.15);
+  w.curve = a; w.oversample = '4x'; return w;
+}
+function updateBellVolBtn() { const L = BELL_LEVELS[bellLevel]; $('#cb-bellvol').textContent = `${L.icon} 벨 ${L.name}`; }
+function cycleBellVol() {
+  bellLevel = (bellLevel + 1) % BELL_LEVELS.length; store.set('bellLevel', bellLevel);
+  updateBellVolBtn(); try { bellSound(); } catch (e) {}
+}
 function bellSound() {
   const ctx = ac(); if (!ctx) return;
   stopBellSound();
   const comp = ctx.createDynamicsCompressor(); comp.threshold.value = -14; comp.ratio.value = 6; comp.attack.value = 0.003; comp.release.value = 0.25;
-  const bus = ctx.createGain(); bus.gain.value = FOCUS_BELL.volume; bus.connect(comp); comp.connect(ctx.destination);
+  const bus = ctx.createGain(); const L = BELL_LEVELS[bellLevel], out = ctx.createGain(); bus.gain.value = L.drive; out.gain.value = L.out; bus.connect(comp); comp.connect(out);
+  if (L.limit) { const w = bellLimiter(ctx); out.connect(w); w.connect(ctx.destination); } else out.connect(ctx.destination);
   bellBus = bus;
   const now = ctx.currentTime;
   for (let r = 0; r < FOCUS_BELL.rounds; r++) [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
@@ -2807,7 +2830,7 @@ function twRender() {
   const m = Math.floor(tw.total / 60), s = tw.total % 60;
   $('#tw-sub').textContent = `설정 ${m ? m + '분' : ''}${s ? ' ' + s + '초' : ''}`;
   $('#tw-start').textContent = tw.running ? '⏸ 멈춤' : (r <= 0 ? '↺ 다시' : '▶ 시작');
-  document.title = tw.running ? `${fmt(r)} · 말랑말랑 햄버거 학교` : '말랑말랑 햄버거 학교 (v.87)';
+  document.title = tw.running ? `${fmt(r)} · 말랑말랑 햄버거 학교` : '말랑말랑 햄버거 학교 (v.88)';
 }
 function twTick() {
   const r = (tw.endAt - Date.now()) / 1000;
@@ -2880,7 +2903,7 @@ function printCards(which) {
       <div class="pp-grid" style="grid-template-columns:repeat(${c},1fr);grid-template-rows:repeat(${r},1fr)">
         ${l.target.map((id, i) => `<div class="pp-item"><b><em>${i + 1}</em>${esc(ingredientsData[id].name)}</b><img src="${ingredientsData[id].url}" alt=""></div>`).join('')}
       </div>
-      <div class="pp-foot"><span>아래(1번)부터 위로 순서대로 쌓아 보세요! ☐ 다 쌓았어요</span><span>Copyright (c) Zzang_AA · ON-Edu</span></div>
+      <div class="pp-foot"><span>아래(1번)부터 위로 순서대로 쌓아 보세요! ☐ 다 쌓았어요</span><span>Copyright (c) Zzang_AA. All rights reserved.</span></div>
     </section>`;
   }).join('');
   const old = document.title;
@@ -2919,7 +2942,7 @@ function printQR() {
       <img class="big" src="assets/qr-hamburger-school.svg" alt="">
       <div class="url">${APP_URL}</div>
       <ol><li>카메라 앱으로 QR을 비추고, 뜨는 주소를 눌러요.</li><li>Edge·Chrome: 주소창 오른쪽 <b>앱 설치</b> / 태블릿: <b>홈 화면에 추가</b></li><li>한 번 열어 두면 인터넷이 없어도 열려요.</li></ol>
-      <div class="foot">말랑말랑 햄버거 학교 · Copyright (c) Zzang_AA · ON-Edu</div>
+      <div class="foot">말랑말랑 햄버거 학교 · Copyright (c) Zzang_AA. All rights reserved.</div>
     </section>`;
   runPrint('햄버거학교_QR안내장', true);
 }
@@ -3000,7 +3023,7 @@ function printWorksheet(game) {
   for (let i = 0; i < N; i++) { const P = genFreshPuzzle(game, hard, loop, used); used.add(pzSig(P)); list.push(P); }
   const gname = game === 'arrive' ? '📍 어디에 도착할까?' : '🐞 오류를 고쳐라';
   const head = (sub) => `<div class="ws-head"><h1>🕵️ 코드 탐정 활동지 — ${gname}<small>${sub}</small></h1><div class="ws-who"><span>모둠</span><span>이름</span></div></div>`;
-  const foot = (p) => `<div class="ws-foot"><span class="ws-qr"><img src="assets/qr-hamburger-school.svg" alt=""><span>📱 QR로 열어 화면에서도<br>코드 탐정을 해 봐요!</span></span><span>말랑말랑 햄버거 학교 · ${hard ? '🚀 도전' : '🐣 새싹'}${game === 'arrive' && loop ? ' · 🔁 반복 블록' : ''}</span><span>${p} · Copyright (c) Zzang_AA · ON-Edu</span></div>`;
+  const foot = (p) => `<div class="ws-foot"><span class="ws-qr"><img src="assets/qr-hamburger-school.svg" alt=""><span>📱 QR로 열어 화면에서도<br>코드 탐정을 해 봐요!</span></span><span>말랑말랑 햄버거 학교 · ${hard ? '🚀 도전' : '🐣 새싹'}${game === 'arrive' && loop ? ' · 🔁 반복 블록' : ''}</span><span>${p} · Copyright (c) Zzang_AA. All rights reserved.</span></div>`;
   let h = '';
   for (let pg = 0; pg < N / 2; pg++) {
     h += `<section class="print-page ws-page">${head(game === 'arrive' ? '코드를 한 칸씩 따라가 도착할 버거를 맞혀요' : '코드를 따라가 보고 틀린 곳을 찾아 고쳐요')}
@@ -3212,6 +3235,7 @@ $('#lab-help-modal').addEventListener('click', (e) => { if (e.target.id === 'lab
 $('#cert-print-team').addEventListener('click', printCertificate);
 $('#cb-qr').addEventListener('click', openQR);
 $('#cb-pzclear').addEventListener('click', clearPzMemory);
+$('#cb-bellvol').addEventListener('click', cycleBellVol); updateBellVolBtn();
 updatePzClearBtn();
 $('#qr-close').addEventListener('click', closeQR);
 $('#qr-modal').addEventListener('click', (e) => { if (e.target.id === 'qr-modal') closeQR(); });
