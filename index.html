@@ -2,7 +2,10 @@
 <!--
   Copyright (c) Zzang_AA. All rights reserved.
   Made with: Claude Code · zzangaa-classroom-slides v.6.0 · 2026-12-14
-  File: 말랑말랑 햄버거 학교_v.88_벨음량_20261230.html
+  File: 말랑말랑 햄버거 학교_v.89_다중터치·오작동방지_20261231.html
+  [v.89 업데이트 요약]
+  - 다중터치: 여러 명이 동시에 눌러도 단추·카드·별이 모두 눌림 (공용 multi-touch.js v1.1 포함)
+  - 오작동 방지: 같은 단추 0.4초(화살표·숫자 조절은 0.15초), 화면·팝업이 바뀐 뒤 0.5초, 성공 팝업 뒤 1초 쉬기, 두 손가락 확대 막기
   [v.88 업데이트 요약]
   - 🔉 강사 바 「벨 보통」 단추: 누를 때마다 작게→보통→크게→아주 크게, 견본 소리가 나고 기기에 기억
   - 저작권 문구 통일(화면·인쇄물)
@@ -89,7 +92,7 @@
 <meta name="application-name" content="햄버거 코딩 학교">
 <meta name="apple-mobile-web-app-title" content="햄버거 코딩 학교">
 <meta name="mobile-web-app-capable" content="yes">
-<title>말랑말랑 햄버거 학교 (v.88)</title>
+<title>말랑말랑 햄버거 학교 (v.89)</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%233B82F6'/%3E%3Cstop offset='1' stop-color='%231E3A8A'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Cpath d='M12 30c0-10 9-16 20-16s20 6 20 16z' fill='%23F59E0B'/%3E%3Ccircle cx='24' cy='22' r='1.6' fill='%23FFF7ED'/%3E%3Ccircle cx='32' cy='19' r='1.6' fill='%23FFF7ED'/%3E%3Ccircle cx='40' cy='22' r='1.6' fill='%23FFF7ED'/%3E%3Cpath d='M10 33c4 3 7-1 11 1s7-2 11 0 7-2 11 0 6 1 11-1v3H10z' fill='%2322C55E'/%3E%3Crect x='11' y='36' width='42' height='7' rx='3.5' fill='%237C2D12'/%3E%3Cpath d='M12 45h40c0 4-4 6-8 6H20c-4 0-8-2-8-6z' fill='%23F59E0B'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <link rel="manifest" href="manifest.webmanifest">
@@ -149,7 +152,9 @@
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { font-synthesis: none; -webkit-touch-callout: none; }
 html, body { width: 100%; height: 100%; overflow: hidden; overscroll-behavior: none; background: var(--bg-canvas); }
-body { font-family: var(--font-body); font-weight: 700; color: var(--text-body); user-select: none; -webkit-user-select: none; touch-action: manipulation; }
+body { font-family: var(--font-body); font-weight: 700; color: var(--text-body); user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; touch-action: pan-x pan-y; }
+/* v.89 다중터치: 스크롤이 없는 가로 화면에서는 손가락 끌림이 누름을 끊지 못하게 */
+@media (min-aspect-ratio: 1001/1000) { .dir-pad, .dir-pad *, .quiz-grid, .quiz-grid *, .palette, .palette *, .tm-step *, .tm-plus, #pz-grid, #pz-grid * { touch-action: none; } }
 input, textarea, [contenteditable="true"] { user-select: text; -webkit-user-select: text; }
 img, svg { -webkit-user-drag: none; }
 img { pointer-events: none; }
@@ -1265,7 +1270,7 @@ body.code-present #present-exit { display: inline-flex; align-items: center; gap
 </div>
 <!-- 시상식 -->
 <div id="award-modal" class="modal" role="dialog" aria-modal="true">
-  <div class="award-stage" id="award-stage">
+  <div class="award-stage" id="award-stage" role="button">
     <h2>🏅 오늘의 코딩 요리사 시상식</h2>
     <div class="sub" id="award-sub">두근두근… 3등부터 발표할게요!</div>
     <div class="podium" id="podium"></div>
@@ -1316,7 +1321,7 @@ body.code-present #present-exit { display: inline-flex; align-items: center; gap
   <div id="notes-body"></div>
   <button type="button" id="btn-close-notes">닫기</button>
 </div>
-<div class="bell-overlay" id="bell-overlay">
+<div class="bell-overlay" id="bell-overlay" role="button" aria-label="집중 벨 닫기">
   <div class="bell-card"><span class="bell-ico">🔔</span><span class="bell-msg">✨ 하던 활동을 잠시 멈추고,<br><span class="accent">앞에 있는 선생님</span>을 주목해 주세요! ✨</span></div>
 </div>
 <div class="timer-win hidden" id="timer-win" data-size="large">
@@ -1326,7 +1331,7 @@ body.code-present #present-exit { display: inline-flex; align-items: center; gap
     <button type="button" id="tw-close">✕</button>
   </div>
   <div class="tw-body">
-    <div class="tw-time" id="tw-time">03:00</div>
+    <div class="tw-time" id="tw-time" role="button">03:00</div>
     <div class="tw-sub" id="tw-sub">설정 3분</div>
     <div class="tw-bar"><i id="tw-fill"></i></div>
     <div class="tw-ctrl">
@@ -1363,12 +1368,117 @@ body.code-present #present-exit { display: inline-flex; align-items: center; gap
   <p>인쇄 창에서 'PDF로 저장'도 고를 수 있어요 · 배경 그래픽 켜기</p>
 </div>
 <div class="edit-bar" id="edit-bar">✏️ 편집 중 — 점선 글을 눌러 고치세요 <button type="button" id="edit-reset">↺ 원래대로</button><button type="button" id="edit-done">✓ 편집 끝내기</button></div>
-<div class="blackout" id="blackout"></div>
+<div class="blackout" id="blackout" role="button" aria-label="화면 다시 켜기"></div>
 <div id="toast"></div>
 <div id="print-area"></div>
 <div id="hover-tip" role="tooltip"></div>
 
 <script>
+// Copyright (c) Zzang_AA. All rights reserved.
+// 다중터치 공용 파일 v1.1 (2026-12-29) — 여러 명이 동시에 눌러도 버튼이 모두 눌리게 한다.
+// 브라우저는 손가락이 둘 이상 닿아 있으면 버튼의 click을 만들지 않는다. 그때만 이 파일이 대신 click을 낸다.
+// 쓰는 법: body 맨 아래, 게임 코드보다 먼저 붙인다. 동시에 누르는 놀이 영역에는 data-touch-zone을 단다.
+// 카드·칸처럼 바로 반응해야 하는 것은 게임에서 pointerdown으로 받고 data-tap="own"을 단다(여기서는 건드리지 않는다).
+(() => {
+  'use strict';
+  if (window.MultiTouch) return;
+  const SLOP = 24;   // 손가락이 버튼 밖으로 이만큼 미끄러진 것까지는 누른 것으로 본다(px)
+  const TAPPABLE = 'button, a[href], summary, [role="button"]';
+  const M = (window.MultiTouch = { version: '1.1', active: 0 });
+
+  // 두 손가락 확대가 시작되면 모든 손가락의 누름이 취소된다. 확대만 막고 스크롤은 남긴다.
+  const css = document.createElement('style');
+  css.textContent = 'html,body{touch-action:pan-x pan-y}[data-touch-zone],[data-touch-zone] *{touch-action:none}';
+  document.head.prepend(css);   // 게임 스타일이 뒤에 와서 바꿀 수 있게 맨 앞에 둔다
+  for (const n of ['gesturestart', 'gesturechange']) document.addEventListener(n, (e) => e.preventDefault(), { passive: false });
+
+  const fingers = new Map();   // 손가락 번호 → { el: 누른 버튼, x, y, multi: 다른 손가락과 겹쳤는가 }
+  const sync = (e) => {
+    // 놓았다는 신호가 빠진 손가락은 지운다(전자칠판에서 가끔 생긴다)
+    const live = new Set([...e.touches].map((t) => t.identifier));
+    for (const t of e.changedTouches) live.add(t.identifier);
+    for (const id of fingers.keys()) if (!live.has(id)) fingers.delete(id);
+    M.active = e.touches.length;
+  };
+
+  document.addEventListener('touchstart', (e) => {
+    sync(e);
+    for (const t of e.changedTouches) {
+      const hit = t.target instanceof Element ? t.target.closest(TAPPABLE) : null;
+      fingers.set(t.identifier, { el: hit && hit.dataset.tap !== 'own' ? hit : null, x: t.clientX, y: t.clientY, multi: false });
+    }
+    if (e.touches.length > 1) for (const f of fingers.values()) f.multi = true;
+  }, { capture: true, passive: true });
+
+  // 손가락이 닿은 채 그 버튼이 든 영역이 스크롤되면 누른 것이 아니다
+  document.addEventListener('scroll', (e) => { for (const f of fingers.values()) if (f.el && e.target.contains(f.el)) f.el = null; }, { capture: true, passive: true });
+  // 취소할 수 없는 touchend 뒤에 브라우저가 click을 또 만들면 버린다(두 번 눌림 방지). 게임의 click 처리보다 먼저 받는다
+  const done = new Map();   // 대신 누른 버튼 → 누른 시각
+  window.addEventListener('click', (e) => {
+    if (!e.isTrusted || !e.detail || !(e.target instanceof Element)) return;
+    const b = e.target.closest(TAPPABLE);
+    if (performance.now() - (done.get(b) ?? -1e9) < 500) { e.preventDefault(); e.stopImmediatePropagation(); }
+    done.delete(b);
+  }, { capture: true });
+
+  document.addEventListener('touchend', (e) => {
+    sync(e);
+    for (const t of e.changedTouches) {
+      const f = fingers.get(t.identifier);
+      fingers.delete(t.identifier);
+      // 손가락이 하나뿐이었으면 브라우저의 click에 맡긴다.
+      if (!f || !f.multi || !f.el) continue;
+      // 스크롤할 수 있는 화면에서는 먼저 뗀 손가락의 touchend가 cancelable이 아니다. 그래도 눌러 주고, 겹치는 click은 위에서 버린다
+      if (e.cancelable) e.preventDefault(); else done.set(f.el, performance.now());
+      const r = f.el.getBoundingClientRect();
+      const inside = t.clientX >= r.left - SLOP && t.clientX <= r.right + SLOP && t.clientY >= r.top - SLOP && t.clientY <= r.bottom + SLOP;
+      if (inside && f.el.isConnected && !f.el.disabled) f.el.click();
+    }
+  }, { capture: true, passive: false });
+
+  document.addEventListener('touchcancel', (e) => {
+    for (const t of e.changedTouches) fingers.delete(t.identifier);
+    sync(e);
+    for (const t of e.changedTouches) fingers.delete(t.identifier);
+  }, { capture: true, passive: true });
+})();
+</script>
+<script>
+/* ═════════ 오작동 방지 쿨다운 (v.89) ═════════ */
+const Tap = (() => {
+  const COOL = { same: 400, repeat: 150, change: 500, win: 1000 };   // 같은 단추 · 연달아 눌러야 하는 단추 · 화면이나 팝업이 바뀐 뒤 · 성공 팝업 뒤 (ms)
+  const HIT = 'button, a[href], summary, [role="button"]', REPEAT = '.dir-btn, #undo-btn, .tm-step button, [data-adj]';
+  const last = new Map(); let until = 0, drawing = 0;
+  const painted = (fn) => requestAnimationFrame(() => requestAnimationFrame(fn));   // 느린 전자칠판: 다 그려진 뒤부터 잰다
+  const hold = (ms) => { drawing++; painted(() => { drawing--; until = Math.max(until, performance.now() + ms); }); };
+  const held = () => drawing > 0 || performance.now() < until;
+  // 다시 그려지는 칸도 같은 칸으로 알아보게 이름표를 만든다
+  const key = (el) => {
+    if (el.id) return el.id;
+    const p = el.parentElement, box = el.closest('[id]');
+    return `${box ? box.id : ''}|${p ? p.className + '|' + (p.closest('[data-team]')?.dataset.team ?? '') + '|' + [...p.children].indexOf(el) : ''}`;
+  };
+  const ok = (k, ms = COOL.same) => {
+    if (held() || performance.now() - (last.get(k) ?? -1e9) < ms) return false;
+    last.set(k, performance.now()); painted(() => last.set(k, performance.now())); return true;
+  };
+  window.addEventListener('click', (e) => {
+    const el = e.target instanceof Element ? e.target.closest(HIT) : null;
+    if (el && el.matches('.q-card, .q-slot') && !quizScrolls()) return;   // pointerdown에서 이미 처리
+    if (el ? !ok(key(el), el.matches(REPEAT) ? COOL.repeat : COOL.same) : held()) { e.preventDefault(); e.stopImmediatePropagation(); }
+  }, { capture: true });
+  const watch = [...document.querySelectorAll('.modal, .view, #bell-overlay, #blackout')];
+  const on = (el) => ['open', 'on', 'show'].some((c) => el.classList.contains(c));
+  const was = new Map(watch.map((el) => [el, on(el)]));
+  const mo = new MutationObserver((list) => {
+    for (const el of new Set(list.map((m) => m.target))) {
+      if (was.get(el) === on(el)) continue;
+      was.set(el, on(el)); hold(el.id === 'success-modal' && on(el) ? COOL.win : COOL.change);
+    }
+  });
+  watch.forEach((el) => mo.observe(el, { attributes: true, attributeFilter: ['class'] }));
+  return { ok, key, held, hold };
+})();
 'use strict';
 /* ═════════ 기본 도구 ═════════ */
 const $ = (s, r = document) => r.querySelector(s);
@@ -1408,7 +1518,12 @@ function tone(freq, dur, type = 'sine', vol = 0.16, delay = 0, endFreq) {
   o.type = type; o.frequency.setValueAtTime(freq, t0);
   if (endFreq) o.frequency.exponentialRampToValueAtTime(endFreq, t0 + dur);
   g.gain.setValueAtTime(vol, t0); g.gain.exponentialRampToValueAtTime(0.001, t0 + dur);
-  o.connect(g); g.connect(ctx.destination); o.start(t0); o.stop(t0 + dur + 0.02);
+  o.connect(g); g.connect(sfxOut(ctx)); o.start(t0); o.stop(t0 + dur + 0.02);
+}
+let sfxBus = null;
+function sfxOut(ctx) {   // v.89: 여러 소리가 한꺼번에 나도 찢어지지 않게 압축기 하나로 모음
+  if (!sfxBus) { sfxBus = ctx.createDynamicsCompressor(); sfxBus.threshold.value = -6; sfxBus.ratio.value = 12; sfxBus.attack.value = 0.003; sfxBus.release.value = 0.2; sfxBus.connect(ctx.destination); }
+  return sfxBus;
 }
 function playSound(type, force) {
   if (!soundOn && !force) return;
@@ -1768,6 +1883,7 @@ function renderCommands() {
       const el = document.createElement('div');
       el.className = `cmd-badge c-${c}` + (i < execPtr ? ' done' : '') + (i === runningIdx ? ' running' : '') + (bumpedSet.has(i) ? ' bumped' : '');
       el.innerHTML = `<i>${i + 1}</i>${DIRS[c].sym}`;
+      el.setAttribute('role', 'button');
       el.title = i < execPtr ? '이미 실행한 명령' : '누르면 빠져요';
       el.addEventListener('click', () => {
         if (isRunning || i < execPtr) return;
@@ -1946,7 +2062,7 @@ function renderRecipe(popIdx = -1) {
   grid.innerHTML = level.target.map((id, idx) => {
     const open = all || idx < makeStep;
     const cur = !all && idx === makeStep - 1;
-    return `<div class="recipe-item ${open ? '' : 'closed'} ${cur ? 'is-current' : ''} ${idx === popIdx ? 'pop' : ''}" data-i="${idx}">
+    return `<div class="recipe-item ${open ? '' : 'closed'} ${cur ? 'is-current' : ''} ${idx === popIdx ? 'pop' : ''}" data-i="${idx}"${open ? '' : ' role="button"'}>
       <div class="recipe-head"><span class="r-num">${idx + 1}</span><span class="r-name">${esc(ingredientsData[id].name)}</span></div>
       <img src="${ingredientsData[id].url}" alt="" draggable="false">
       <span class="r-big">${idx + 1}</span></div>`;
@@ -1990,20 +2106,26 @@ function renderQuiz(mark) {
   slots.innerHTML = quizSlots.map((v, i) => {
     const cls = v == null ? '' : 'filled' + (mark ? (sameIng(level, v, i) ? ' right' : ' wrong') : '');
     const inner = v == null ? '' : `<img src="${ingredientsData[level.target[v]].url}" alt="" draggable="false"><span>${esc(ingredientsData[level.target[v]].name)}</span>`;
-    return `<div class="q-slot ${cls}" data-slot="${i}"><span class="q-num">${i + 1}</span>${inner}</div>`;
+    return `<div class="q-slot ${cls}" data-slot="${i}"${v == null ? '' : ' role="button"'}><span class="q-num">${i + 1}</span>${inner}</div>`;
   }).join('');
   pool.innerHTML = quizPool.map((v) => {
     const used = quizSlots.includes(v);
-    return `<div class="q-card ${used ? 'used' : ''}" data-card="${v}"><img src="${ingredientsData[level.target[v]].url}" alt="" draggable="false"><span>${esc(ingredientsData[level.target[v]].name)}</span></div>`;
+    return `<div class="q-card ${used ? 'used' : ''}" data-card="${v}"${used ? '' : ' role="button"'}><img src="${ingredientsData[level.target[v]].url}" alt="" draggable="false"><span>${esc(ingredientsData[level.target[v]].name)}</span></div>`;
   }).join('');
-  slots.querySelectorAll('.q-slot.filled').forEach((el) => el.addEventListener('click', () => {
-    quizSlots[+el.dataset.slot] = null; playSound('click'); renderQuiz();
-  }));
-  pool.querySelectorAll('.q-card:not(.used)').forEach((el) => el.addEventListener('click', () => {
-    const empty = quizSlots.indexOf(null); if (empty < 0) return;
-    quizSlots[empty] = +el.dataset.card; playSound('click'); renderQuiz();
-  }));
 }
+/* v.89: 가로 화면은 손이 닿는 순간(pointerdown), 스크롤되는 세로 화면은 손을 뗄 때(click) 반응 */
+function quizScrolls() { const v = $('#view-making'); return v.scrollHeight > v.clientHeight + 1 && getComputedStyle(v).overflowY === 'auto'; }
+function quizTap(e) {
+  if ((e.type === 'click') !== quizScrolls() || e.button > 0) return;
+  const el = e.target.closest('.q-slot.filled, .q-card:not(.used)'); if (!el) return;
+  if (e.type === 'pointerdown' && !Tap.ok(Tap.key(el))) return;
+  if (el.dataset.card !== undefined) {
+    const empty = quizSlots.indexOf(null); if (empty < 0) return;
+    quizSlots[empty] = +el.dataset.card;
+  } else quizSlots[+el.dataset.slot] = null;
+  playSound('click'); renderQuiz();
+}
+['#quiz-slots', '#quiz-pool'].forEach((q) => ['pointerdown', 'click'].forEach((t) => $(q).addEventListener(t, quizTap)));
 function sameIng(level, placed, slot) { return ingredientsData[level.target[placed]].url === ingredientsData[level.target[slot]].url; }
 function checkQuiz() {
   const level = getLevel(); if (!level) return;
@@ -2496,7 +2618,16 @@ function addStar(i, d = 1, el) {
   teams.score[i] = Math.max(0, Math.min(9999, (teams.score[i] || 0) + d));
   if (d > 0) { playSound('collect'); showToast(`⭐ ${teamName(i)} 별 +${d}! (지금 ${teams.score[i]}개)`, 'ok'); }
   if (el) el.classList.add('given');
-  if ($('#team-modal').classList.contains('open')) renderTeams();
+  if ($('#team-modal').classList.contains('open')) updateTeamScores();
+}
+/* v.89: 카드를 새로 만들지 않아야 여러 모둠이 동시에 눌러도 모두 먹힌다 */
+function updateTeamScores() {
+  const v = Array.from({ length: teams.n }, (_, i) => teams.score[i] || 0), top = Math.max(...v);
+  $$('#team-grid .team-card').forEach((c, i) => {
+    c.classList.toggle('lead', top > 0 && v[i] === top);
+    c.querySelector('.tm-num').value = v[i];
+    c.querySelector('.tm-bar span').style.width = v[i] / Math.max(1, top) * 100 + '%';
+  });
 }
 function openTeams() { closeAllOverlays(); renderTeams(); $('#team-modal').classList.add('open'); playSound('click'); }
 function closeTeams() { $('#team-modal').classList.remove('open'); }
@@ -2650,7 +2781,7 @@ function renderCustomStack() {
   const imgs = box.querySelectorAll('.stack img');
   imgs.forEach((img, i) => {
     if (i === 0 || i > customIngredients.length) return;
-    img.classList.add('rm'); img.title = '누르면 빼낼 수 있어요!';
+    img.classList.add('rm'); img.setAttribute('role', 'button'); img.title = '누르면 빼낼 수 있어요!';
     img.addEventListener('click', () => { playSound('move'); customIngredients.splice(i - 1, 1); renderCustomStack(); });
   });
   $('#lab-count').textContent = `${customIngredients.length} / ${customMaxLimit[customGridSize]}`;
@@ -2830,7 +2961,7 @@ function twRender() {
   const m = Math.floor(tw.total / 60), s = tw.total % 60;
   $('#tw-sub').textContent = `설정 ${m ? m + '분' : ''}${s ? ' ' + s + '초' : ''}`;
   $('#tw-start').textContent = tw.running ? '⏸ 멈춤' : (r <= 0 ? '↺ 다시' : '▶ 시작');
-  document.title = tw.running ? `${fmt(r)} · 말랑말랑 햄버거 학교` : '말랑말랑 햄버거 학교 (v.88)';
+  document.title = tw.running ? `${fmt(r)} · 말랑말랑 햄버거 학교` : '말랑말랑 햄버거 학교 (v.89)';
 }
 function twTick() {
   const r = (tw.endAt - Date.now()) / 1000;
@@ -3102,19 +3233,20 @@ function isTyping() {
   return ['INPUT', 'TEXTAREA', 'SELECT'].includes(el.tagName) || el.isContentEditable;
 }
 const SHORTCUTS = {
-  KeyB: () => toggleBar(), KeyF: toggleFullscreen, KeyS: () => toggleNotes(), KeyT: toggleTimer,
+  KeyB: () => toggleBar(), KeyF: () => { if (Tap.ok('KeyF')) toggleFullscreen(); }, KeyS: () => toggleNotes(), KeyT: toggleTimer,
   KeyP: () => togglePrintMenu(), KeyG: openMenu, KeyM: openMenu, KeyH: toggleHeader,
   Digit0: toggleCover, Numpad0: toggleCover, KeyQ: ringFocusBell, KeyV: () => { if (mode === 'coding') setPresent(!isPresent()); },
   KeyW: () => setEditMode(!document.body.classList.contains('edit-mode')),
 };
 document.addEventListener('keydown', (e) => {
-  if (e.code === 'F5') { e.preventDefault(); toggleFullscreen(); return; }       // 포인터 '발표 시작' 버튼
+  if (e.code === 'F5') { e.preventDefault(); if (!e.repeat && Tap.ok('KeyF')) toggleFullscreen(); return; }       // 포인터 '발표 시작' 버튼
   if (e.ctrlKey || e.altKey || e.metaKey) return;
   if ($('#blackout').classList.contains('on')) { e.preventDefault(); $('#blackout').classList.remove('on'); return; }
   if (e.code === 'Escape') { if (isTyping()) document.activeElement.blur(); closeAllOverlays(); return; }
   if (isTyping() || e.isComposing) return;
   if (isBellOpen()) { e.preventDefault(); if (e.code === 'KeyQ' && !e.repeat) hideBell(); return; }
   if (e.code === 'Period') { e.preventDefault(); $('#blackout').classList.add('on'); return; }   // 포인터 화면 끄기
+  if ((e.repeat || Tap.held()) && ['ArrowRight', 'ArrowLeft', 'ArrowUp', 'ArrowDown', 'Space', 'PageDown', 'PageUp', 'Enter', 'NumpadEnter'].includes(e.code)) { e.preventDefault(); return; }   // v.89: 꾹 누르기·화면이 막 바뀐 뒤 연타
   if ($('#story-modal').classList.contains('open') && ['ArrowRight', 'Space', 'PageDown', 'Enter'].includes(e.code)) { e.preventDefault(); nextStory(); return; }
   if ($('#award-modal').classList.contains('open')) { if (['Space', 'Enter', 'ArrowRight', 'PageDown'].includes(e.code)) { e.preventDefault(); awardNext(); } return; }
   if ($('#team-modal').classList.contains('open')) return;
